@@ -1,0 +1,2240 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatPlus — Guide &amp; Emoji Keyboard</title>
+  <link rel="icon" type="image/png" href="pack_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "MinecraftSeven";
+      src: url("font/minecraft-seven-2.otf") format("opentype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root, [data-theme="light"] {
+      --bg: #eef1f6;
+      --mesh-1: rgba(146, 189, 255, 0.36);
+      --mesh-2: rgba(205, 190, 255, 0.28);
+      --mesh-3: rgba(255, 214, 196, 0.26);
+      --glass: rgba(255, 255, 255, 0.68);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-subtle: rgba(255, 255, 255, 0.48);
+      --glass-hover: rgba(255, 255, 255, 0.96);
+      --stroke: rgba(20, 24, 31, 0.08);
+      --stroke-top: rgba(255, 255, 255, 0.92);
+      --text: #15181e;
+      --muted: #5c6573;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.11);
+      --accent-text: #ffffff;
+      --code-bg: rgba(20, 24, 31, 0.06);
+      --code-fg: #0b57d0;
+      --shadow: 0 10px 32px rgba(20, 30, 50, 0.07), 0 1px 2px rgba(20, 30, 50, 0.04);
+      --shadow-sm: 0 2px 10px rgba(20, 30, 50, 0.06);
+      --toast-bg: rgba(24, 27, 34, 0.88);
+      --toast-fg: #f5f7fa;
+      --scroll-track: rgba(20, 24, 31, 0.04);
+      --scroll-thumb: rgba(20, 24, 31, 0.22);
+      --scroll-thumb-hover: rgba(20, 24, 31, 0.38);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0e13;
+      --mesh-1: rgba(52, 92, 168, 0.26);
+      --mesh-2: rgba(96, 72, 148, 0.20);
+      --mesh-3: rgba(34, 108, 120, 0.18);
+      --glass: rgba(26, 29, 38, 0.64);
+      --glass-strong: rgba(34, 38, 49, 0.84);
+      --glass-subtle: rgba(255, 255, 255, 0.05);
+      --glass-hover: rgba(46, 51, 64, 0.88);
+      --stroke: rgba(255, 255, 255, 0.10);
+      --stroke-top: rgba(255, 255, 255, 0.16);
+      --text: #f1f3f7;
+      --muted: #98a1b0;
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.20);
+      --accent-text: #ffffff;
+      --code-bg: rgba(255, 255, 255, 0.09);
+      --code-fg: #82bfff;
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.42), 0 1px 1px rgba(255, 255, 255, 0.04) inset;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --toast-bg: rgba(242, 244, 248, 0.94);
+      --toast-fg: #12151b;
+      --scroll-track: rgba(255, 255, 255, 0.05);
+      --scroll-thumb: rgba(255, 255, 255, 0.24);
+      --scroll-thumb-hover: rgba(255, 255, 255, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(65% 55% at 12% 8%, var(--mesh-1), transparent 70%),
+        radial-gradient(55% 50% at 88% 4%, var(--mesh-2), transparent 68%),
+        radial-gradient(60% 55% at 75% 85%, var(--mesh-3), transparent 70%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    code {
+      font-family: "Pixelify Sans", "SF Mono", ui-monospace, monospace;
+      font-size: 0.9em;
+      font-weight: 500;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 2px 7px;
+      border-radius: 7px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.08s ease;
+    }
+    code:hover { background: var(--accent-soft); }
+    code:active { transform: scale(0.95); }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--stroke);
+      border-top-color: var(--stroke-top);
+      box-shadow: var(--shadow);
+    }
+
+    /* MonaFont pixel-art emoji sprite */
+    .mf-emoji {
+      display: inline-block;
+      background-repeat: no-repeat;
+      background-size: 1600% 1600%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
+    }
+
+    /* Navbar */
+    .nav-wrap {
+      position: sticky; top: 12px; z-index: 30;
+      max-width: 980px; margin: 12px auto 0; padding: 0 16px;
+    }
+    nav {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 9px 7px 12px; border-radius: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 650; font-size: 0.95rem; color: var(--text); text-decoration: none;
+      letter-spacing: -0.01em; cursor: pointer; flex-shrink: 0;
+    }
+    .brand img { width: 26px; height: 26px; border-radius: 7px; image-rendering: pixelated; }
+
+    .nav-tabs {
+      display: flex; align-items: center; gap: 2px;
+      margin-left: auto; overflow-x: auto; scrollbar-width: none; padding: 2px;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      cursor: pointer; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-family: inherit; font-size: 0.84rem; font-weight: 550;
+      padding: 6px 11px; border-radius: 10px; white-space: nowrap; transition: 0.16s ease;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--glass-subtle); }
+    .nav-tab.active {
+      color: var(--text); background: var(--glass-strong);
+      border-color: var(--stroke); box-shadow: var(--shadow-sm);
+    }
+
+    .theme-btn {
+      cursor: pointer; flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--stroke); background: var(--glass-subtle); color: var(--text);
+      display: grid; place-items: center; transition: 0.18s ease;
+    }
+    .theme-btn:hover { background: var(--glass-hover); transform: rotate(12deg); }
+    .theme-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+
+    /* Views & staggered animations */
+    .view { display: none; }
+    .view.active { display: block; animation: viewIn 0.24s cubic-bezier(.22,1,.36,1); }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view.active .stagger {
+      opacity: 0;
+      animation: cardUp 0.34s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .view.active .stagger:nth-child(2) { animation-delay: 0.04s; }
+    .view.active .stagger:nth-child(3) { animation-delay: 0.08s; }
+    .view.active .stagger:nth-child(4) { animation-delay: 0.12s; }
+    .view.active .stagger:nth-child(5) { animation-delay: 0.16s; }
+    @keyframes cardUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .view-head { margin-bottom: 14px; padding: 0 4px; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.65rem, 3.6vw, 2.2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+    h2 { margin: 0; font-size: 1.38rem; font-weight: 680; letter-spacing: -0.02em; }
+    .view-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+
+    /* Overview Bento (6-col symmetric, zero orphans!) */
+    .hero {
+      display: flex; align-items: center; gap: 22px;
+      padding: 26px 28px; border-radius: 22px; flex-wrap: wrap;
+    }
+    .hero-icon {
+      width: 88px; height: 88px; border-radius: 21px; image-rendering: pixelated;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18); flex-shrink: 0;
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .hero-text { flex: 1; min-width: 230px; }
+    .eyebrow { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.58; max-width: 560px; }
+    .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .chip {
+      font-size: 0.79rem; font-weight: 500; color: var(--muted);
+      background: var(--glass-subtle); border: 1px solid var(--stroke);
+      padding: 4px 11px; border-radius: 999px;
+    }
+    .chip strong { color: var(--text); font-weight: 600; }
+
+    .bento {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 12px;
+    }
+    .bento-2 { grid-column: span 2; }
+    .bento-3 { grid-column: span 3; }
+    .quick-card {
+      cursor: pointer; text-align: left; font-family: inherit;
+      border-radius: 18px; padding: 18px 20px; color: var(--text);
+      display: flex; flex-direction: column; gap: 6px;
+      transition: transform 0.16s cubic-bezier(.22,1,.36,1), background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .quick-card:hover { transform: translateY(-3px); background: var(--glass-hover); }
+    .qc-head { display: flex; align-items: center; justify-content: space-between; }
+    .qc-title { font-size: 0.98rem; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+    .qc-arrow { color: var(--muted); font-size: 0.95rem; transition: transform 0.15s ease; }
+    .quick-card:hover .qc-arrow { transform: translateX(3px); color: var(--accent); }
+    .qc-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.5; margin: 0; }
+
+    /* Emoji Keyboard */
+    .kbd-shell { border-radius: 22px; overflow: hidden; }
+    .kbd-top {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 14px 16px 12px; border-bottom: 1px solid var(--stroke);
+    }
+    .search-wrap { position: relative; flex: 1; min-width: 210px; }
+    .search-wrap svg {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      width: 15px; height: 15px; stroke: var(--muted); fill: none; stroke-width: 2; pointer-events: none;
+    }
+    .search-input {
+      width: 100%; background: var(--glass-strong); color: var(--text);
+      border: 1px solid var(--stroke); border-radius: 11px;
+      padding: 9px 12px 9px 35px; font-size: 0.92rem; outline: none; font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .search-input::placeholder { color: var(--muted); }
+
+    .tone-picker {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--glass-subtle); border: 1px solid var(--stroke);
+      border-radius: 11px; padding: 4px 6px;
+    }
+    .tone-btn {
+      cursor: pointer; width: 24px; height: 24px; border-radius: 7px;
+      border: 1.5px solid transparent; background: transparent;
+      display: grid; place-items: center; padding: 0;
+      transition: transform 0.1s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+    .tone-btn:hover { background: var(--glass-hover); transform: scale(1.1); }
+    .tone-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .tone-dot { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.14); }
+    .tone-btn.all-btn { width: auto; padding: 0 7px; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+    .tone-btn.all-btn.active { color: var(--accent); }
+    .emoji-count { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .kbd-tabs {
+      display: flex; gap: 4px; padding: 8px 12px 7px;
+      border-bottom: 1px solid var(--stroke);
+      overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
+      scroll-behavior: smooth;
+    }
+    .kbd-tabs::-webkit-scrollbar { height: 6px; }
+    .kbd-tabs::-webkit-scrollbar-track { background: transparent; margin: 0 12px; }
+    .kbd-tabs::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb); border-radius: 999px;
+    }
+    .kbd-tabs::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+    /* Global Apple Glass Scrollbars (Chrome/Edge/Safari + Firefox fallback) */
+    html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 9px; height: 9px; }
+    html::-webkit-scrollbar-track, body::-webkit-scrollbar-track, *::-webkit-scrollbar-track { background: transparent; border-radius: 999px; }
+    html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, *::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb); border-radius: 999px;
+      border: 2px solid transparent; background-clip: content-box;
+      min-height: 36px; min-width: 36px;
+    }
+    html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover, *::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover); background-clip: content-box;
+    }
+    html::-webkit-scrollbar-corner, *::-webkit-scrollbar-corner { background: transparent; }
+    html::-webkit-scrollbar-button, *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+    @supports not selector(::-webkit-scrollbar) {
+      * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+    }
+    .cat-tab {
+      cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      border-radius: 9px; padding: 6px 10px; font-size: 0.82rem; font-weight: 550;
+      white-space: nowrap; font-family: inherit; transition: 0.14s ease;
+    }
+    .cat-tab:hover { background: var(--glass-subtle); color: var(--text); }
+    .cat-tab.active { background: var(--glass-strong); color: var(--text); border-color: var(--stroke); box-shadow: var(--shadow-sm); }
+
+    .match-banner {
+      display: none; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 12px 16px; background: var(--accent-soft); border-bottom: 1px solid var(--stroke);
+    }
+    .match-banner.show { display: flex; }
+    .mb-info { flex: 1; min-width: 160px; }
+    .mb-code { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 1rem; font-weight: 600; color: var(--text); }
+    .mb-cat { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .kbd-scroll { height: 420px; overflow-y: auto; padding: 10px 14px 16px; scrollbar-width: thin; }
+    .kbd-cat-heading {
+      font-size: 0.72rem; font-weight: 650; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--muted);
+      margin: 12px 4px 6px; display: flex; justify-content: space-between;
+    }
+    .kbd-cat-heading:first-child { margin-top: 2px; }
+    .kbd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 3px; }
+    .key-btn {
+      cursor: pointer; height: 44px; display: grid; place-items: center;
+      background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 0;
+      transition: transform 0.1s cubic-bezier(.22,1,.36,1), background 0.1s ease, border-color 0.1s ease;
+    }
+    .key-btn:hover, .key-btn:focus-visible {
+      background: var(--glass-strong); border-color: var(--stroke);
+      transform: scale(1.18); z-index: 2; outline: none; box-shadow: var(--shadow-sm);
+    }
+    .key-btn:active { transform: scale(0.92); }
+
+    .kbd-preview {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 11px 16px; background: var(--glass-subtle);
+      border-top: 1px solid var(--stroke); min-height: 62px;
+    }
+    .pv-slot { width: 38px; height: 38px; display: grid; place-items: center; }
+    .pv-meta { flex: 1; min-width: 150px; }
+    .pv-code { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 0.94rem; font-weight: 600; color: var(--text); }
+    .pv-cat { font-size: 0.77rem; color: var(--muted); margin-top: 1px; }
+
+    .primary-btn {
+      cursor: pointer; font-family: inherit;
+      background: var(--accent); color: var(--accent-text);
+      border: none; border-radius: 10px; padding: 8px 14px; font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);
+      transition: filter 0.12s ease, transform 0.08s ease;
+    }
+    .primary-btn:hover { filter: brightness(1.06); }
+    .primary-btn:active { transform: scale(0.97); }
+    .ghost-btn {
+      cursor: pointer; font-family: inherit;
+      background: var(--glass-strong); color: var(--text);
+      border: 1px solid var(--stroke); border-radius: 10px;
+      padding: 8px 12px; font-size: 0.82rem; font-weight: 600;
+      transition: 0.12s ease;
+    }
+    .ghost-btn:hover { background: var(--glass-hover); }
+    .empty-msg { padding: 38px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    /* Tables & Symmetric 2x2 Cards */
+    .table-wrap { border-radius: 18px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--stroke); font-size: 0.89rem; vertical-align: middle; line-height: 1.48; }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 650; background: var(--glass-subtle); }
+    tr:last-child td { border-bottom: none; }
+    .col-cmd, .col-ex { white-space: nowrap; }
+    .or-sep { color: var(--muted); font-size: 0.82rem; margin: 0 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card { border-radius: 18px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 0.98rem; font-weight: 650; letter-spacing: -0.01em; }
+    .card p { margin: 0 0 8px; color: var(--muted); font-size: 0.88rem; line-height: 1.58; }
+    .card p:last-child { margin-bottom: 0; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+    /* Real Minecraft 9-slice bubble texture (true border+fill+arrow multiply tint!) */
+    .mc-bubble-host {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mc-bubble {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center;
+      padding: 6px 13px;
+      color: #181a1f;
+      font-family: "Pixelify Sans", "SF Mono", ui-monospace, monospace;
+      font-weight: 600; font-size: 1.04rem;
+      line-height: 1.25;
+      border-style: solid;
+      border-width: 6px;
+      border-image: var(--b-box, url("textures/balloon_classic_rounded_box.png")) 4 fill / 6px stretch;
+      image-rendering: pixelated;
+      background: transparent;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+      transition: transform 0.16s ease;
+    }
+    .mc-bubble::after {
+      content: ""; position: absolute; left: 50%; bottom: -13px;
+      width: 16px; height: 9px; transform: translateX(-50%);
+      background-image: var(--b-arrow, url("textures/balloon_classic_rounded_arrow.png"));
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: auto 100%;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+    .mc-bubble.no-arrow::after { display: none; }
+    .mc-bubble.shape-cloud::after { width: 12px; height: 11px; bottom: -15px; }
+    .mc-bubble.shape-spiky::after { width: 16px; height: 10px; bottom: -14px; }
+    .bc-char {
+      display: inline-block;
+      width: 12px; height: 12px;
+      background-size: 1600% 1600%;
+      background-repeat: no-repeat;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
+    }
+    .bc-word { display: inline-flex; align-items: center; }
+    .fx-ggreenblue {
+      background: linear-gradient(90deg, #16a34a, #06b6d4, #2563eb, #16a34a);
+      background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: rbShift 2.2s linear infinite;
+    }
+    .fx-gredyellow {
+      background: linear-gradient(90deg, #dc2626, #f97316, #eab308, #dc2626);
+      background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: rbShift 2.2s linear infinite;
+    }
+    .fx-shimmer {
+      background: linear-gradient(105deg, currentColor 35%, #ffffff 50%, currentColor 65%);
+      background-size: 220% auto;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rbShift 1.6s linear infinite;
+    }
+    .sim-log {
+      padding: 10px 14px; border-top: 1px solid var(--stroke);
+      background: rgba(12, 14, 19, 0.78); color: #f2f4f8;
+      font-family: "Pixelify Sans", "SF Mono", ui-monospace, monospace; font-size: 0.9rem;
+      min-height: 68px; max-height: 118px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .mc-particle {
+      position: absolute;
+      width: 14px; height: 14px;
+      background-image: url("textures/bc_particles.png");
+      background-size: 400% 200%;
+      background-repeat: no-repeat;
+      image-rendering: pixelated;
+      pointer-events: none;
+      z-index: 4;
+      animation: mcPart 0.95s ease-out forwards;
+    }
+    @keyframes mcPart {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+      25% { opacity: 1; transform: translate(calc(var(--dx) * 0.4), calc(var(--dy) * 0.4)) scale(1.1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); }
+    }
+    .mc-bubble.anim-bounce { animation: bBounce 0.9s ease-in-out infinite; }
+    .mc-bubble.anim-shake { animation: bShake 0.28s linear infinite; }
+    .mc-bubble.anim-float { animation: bFloat 2.4s ease-in-out infinite; }
+    .mc-bubble.anim-wobble { animation: bWobble 0.8s ease-in-out infinite; }
+    .echo-badge {
+      position: absolute; right: -16px; bottom: -10px;
+      font-size: 0.72rem; font-weight: 800; padding: 1px 5px;
+      border-radius: 5px; color: #fff; background: #1c1f24;
+      font-family: "SF Mono", ui-monospace, monospace;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    /* Rainbow & Shimmer text */
+    .fx-rainbow, .fx-ggreenblue, .fx-gredyellow, .fx-shimmer {
+      display: inline-flex; align-items: center; gap: 3px;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent !important;
+      animation: rbShift 2s linear infinite;
+    }
+    .fx-rainbow {
+      background-image: linear-gradient(90deg, #ff3b3b, #ff9900, #ffe033, #22c55e, #3b82f6, #a855f7, #ff3b3b);
+      background-size: 200% auto;
+    }
+    .fx-ggreenblue {
+      background-image: linear-gradient(90deg, #16a34a, #06b6d4, #2563eb, #16a34a);
+      background-size: 200% auto;
+    }
+    .fx-gredyellow {
+      background-image: linear-gradient(90deg, #dc2626, #f97316, #eab308, #dc2626);
+      background-size: 200% auto;
+    }
+    .fx-shimmer {
+      background-image: linear-gradient(105deg, #334155 30%, #ffffff 50%, #334155 70%);
+      background-size: 220% auto;
+      animation-duration: 1.5s;
+    }
+    @keyframes rbShift { to { background-position: 200% center; } }
+
+    /* Interactive Chat Simulator */
+    .sim-box {
+      border-radius: 18px; overflow: visible; margin-bottom: 12px;
+    }
+    .sim-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; border-bottom: 1px solid var(--stroke);
+      background: var(--glass-subtle); border-radius: 18px 18px 0 0;
+      position: relative; z-index: 20;
+    }
+    .sim-title { font-size: 0.78rem; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sim-opts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    /* Styled Apple Glass Dropdown */
+    .glass-dd { position: relative; display: inline-block; }
+    .glass-dd-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 600;
+      color: var(--text); background: var(--glass-strong);
+      border: 1px solid var(--stroke); border-radius: 10px;
+      padding: 5px 10px; cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .glass-dd-btn:hover { border-color: var(--accent); }
+    .glass-dd.open .glass-dd-btn {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
+    }
+    .glass-dd-chev {
+      width: 12px; height: 12px; opacity: 0.7;
+      transition: transform 0.18s ease;
+    }
+    .glass-dd.open .glass-dd-chev { transform: rotate(180deg); }
+    .glass-dd-menu {
+      position: absolute; top: calc(100% + 6px); right: 0; min-width: 148px;
+      padding: 5px; border-radius: 13px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid var(--stroke);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.06);
+      display: flex; flex-direction: column; gap: 2px;
+      opacity: 0; transform: translateY(-4px) scale(0.97);
+      pointer-events: none; transform-origin: top right;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 60;
+    }
+    .glass-dd.open .glass-dd-menu {
+      opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+    }
+    .glass-dd-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; border: none; background: transparent; color: var(--text);
+      font-family: inherit; font-size: 0.78rem; font-weight: 550;
+      padding: 6px 10px; border-radius: 8px; cursor: pointer; text-align: left;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .glass-dd-item:hover { background: var(--pill); }
+    .glass-dd-item.active {
+      background: rgba(0, 113, 227, 0.14); color: var(--accent); font-weight: 650;
+    }
+    .glass-dd-check { width: 13px; height: 13px; opacity: 0; flex-shrink: 0; }
+    .glass-dd-item.active .glass-dd-check { opacity: 1; }
+    .sim-scene {
+      position: relative;
+      min-height: 260px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding: 18px 16px 0;
+      background-color: #78a7ff;
+      background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.14)), url("textures/sim_bg.jpg");
+      background-size: cover;
+      background-position: center 62%;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .sim-scene {
+      background-color: #0b1021;
+      background-image: linear-gradient(180deg, rgba(8, 12, 26, 0.54), rgba(8, 12, 26, 0.66)), url("textures/sim_bg.jpg");
+    }
+    .sim-stage {
+      width: 100%;
+      min-height: 150px; padding: 8px 16px 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px;
+      position: relative; z-index: 2;
+    }
+    .sim-steve {
+      height: 82px; width: auto;
+      display: block;
+      image-rendering: pixelated;
+      user-select: none; pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+      position: relative; z-index: 2;
+      margin-bottom: 0;
+    }
+    .sim-log {
+      position: absolute; left: 0; bottom: 18px; z-index: 5;
+      width: fit-content; max-width: min(46%, 360px);
+      padding: 3px 6px;
+      border-radius: 0;
+      background: rgba(0, 0, 0, 0.50);
+      color: #ffffff;
+      font-family: "MinecraftSeven", "Pixelify Sans", "SF Mono", ui-monospace, monospace;
+      font-size: 0.72rem; letter-spacing: 0.01em; line-height: 1.25;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.90);
+      max-height: 132px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 1px;
+      scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+    }
+    .sim-log:empty { display: none; }
+    @media (max-width: 640px) {
+      .sim-log { max-width: 78%; font-size: 0.64rem; bottom: 12px; }
+      .sim-steve { height: 68px; }
+    }
+    .sim-log::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.28); background-clip: content-box; }
+    .sim-log::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.48); background-clip: content-box; }
+    .sim-log.hidden { display: none; }
+    .sim-log-line { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; line-height: 1.35; }
+    .sim-form {
+      display: flex; gap: 8px; padding: 10px 12px;
+      border-top: 1px solid var(--stroke); background: var(--glass-subtle);
+    }
+    .sim-input {
+      flex: 1; min-width: 140px;
+      background: var(--glass-strong); color: var(--text);
+      border: 1px solid var(--stroke); border-radius: 10px;
+      padding: 8px 12px; font-size: 0.88rem; outline: none; font-family: inherit;
+    }
+    .sim-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    @keyframes bBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    @keyframes bShake { 0%{transform:translate(0,0)} 25%{transform:translate(-2px,1px)} 50%{transform:translate(2px,-1px)} 75%{transform:translate(-1px,-1px)} 100%{transform:translate(0,0)} }
+    @keyframes bFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @keyframes bWobble { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }
+
+    .mood-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    /* Curated Combo List */
+    .combo-card { margin-top: 14px; padding: 16px 18px; border-radius: 18px; }
+    .combo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .combo-head h3 { margin: 0; font-size: 0.98rem; }
+    .combo-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .combo-fbtn {
+      cursor: pointer; border: 1px solid var(--stroke); background: var(--glass-subtle);
+      color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; transition: 0.14s ease;
+    }
+    .combo-fbtn:hover { color: var(--text); border-color: var(--accent); }
+    .combo-fbtn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .combo-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 7px;
+      max-height: 360px; overflow-y: auto; padding-right: 4px;
+    }
+    .combo-item {
+      cursor: pointer; display: flex; flex-direction: column; gap: 3px; text-align: left;
+      padding: 8px 11px; border-radius: 11px;
+      border: 1px solid var(--stroke); background: var(--glass-subtle);
+      font-family: inherit; color: var(--text);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .combo-item:hover { border-color: var(--accent); background: var(--glass-hover); transform: translateY(-1px); }
+    .combo-item-tags { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 0.72rem; font-weight: 600; color: var(--code-fg); line-height: 1.3; }
+    .combo-item-txt { font-size: 0.78rem; color: var(--muted); line-height: 1.25; }
+    .mood-pill {
+      cursor: pointer; border: 1px solid var(--stroke); background: var(--glass-subtle);
+      color: var(--text); font-family: inherit; font-size: 0.79rem; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px; transition: 0.12s ease;
+    }
+    .mood-pill:hover { background: var(--glass-hover); }
+    .mood-pill.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+    /* Color Wheel / Picker Card */
+    .picker-grid {
+      display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center;
+      border-radius: 18px; padding: 20px; margin-bottom: 12px;
+    }
+    .color-wheel-wrap { display: flex; align-items: center; gap: 12px; }
+    .color-input {
+      -webkit-appearance: none; appearance: none;
+      width: 68px; height: 68px; border: none; border-radius: 16px;
+      background: none; cursor: pointer; padding: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16), inset 0 0 0 1px var(--stroke);
+    }
+    .color-input::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-input::-webkit-color-swatch { border: none; border-radius: 16px; }
+    .hex-controls { display: flex; flex-direction: column; gap: 8px; }
+    .hex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hex-field {
+      width: 112px; background: var(--glass-strong); color: var(--text);
+      border: 1px solid var(--stroke); border-radius: 9px;
+      padding: 7px 10px; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 0.9rem; font-weight: 600;
+      outline: none;
+    }
+    .hex-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    /* Exact 4x4 Swatches (16 total, zero orphans!) */
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .swatch {
+      cursor: pointer; border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 9px; font-size: 0.83rem;
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .swatch:hover { transform: translateY(-2px); background: var(--glass-hover); }
+    .dot { width: 15px; height: 15px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.16); flex-shrink: 0; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 22px; left: 50%;
+      transform: translateX(-50%) translateY(72px);
+      background: var(--toast-bg); color: var(--toast-fg);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); opacity: 0; pointer-events: none; z-index: 60;
+      transition: transform 0.22s cubic-bezier(.22,1,.36,1), opacity 0.2s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    footer {
+      margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--stroke);
+      color: var(--muted); font-size: 0.81rem; line-height: 1.65; text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      html, body { overflow-x: hidden; }
+      .nav-wrap { top: 8px; padding: 0 10px; margin-top: 8px; }
+      nav {
+        flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-radius: 14px;
+      }
+      .brand { margin-right: auto; }
+      .nav-tabs {
+        order: 3; width: 100%; margin-left: 0;
+        padding: 4px 0 2px; border-top: 1px solid var(--stroke);
+        gap: 3px;
+      }
+      .nav-tab { padding: 6px 10px; font-size: 0.80rem; }
+      main { padding: 14px 12px 48px; }
+      .bento { grid-template-columns: 1fr; }
+      .bento-2, .bento-3 { grid-column: span 1; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(2, 1fr); }
+      .picker-grid { grid-template-columns: 1fr; }
+      .hex-row { flex-wrap: wrap; }
+      .hex-field { min-width: 110px; flex: 1; }
+      .col-ex, th:nth-child(3) { display: none; }
+      .hero { padding: 18px; }
+      .kbd-toolbar { flex-wrap: wrap; gap: 8px; }
+      .search-box { min-width: 100%; }
+      .kbd-grid { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); }
+      .key-btn { height: 38px; }
+      .kbd-scroll { height: 360px; padding: 8px 10px 14px; }
+      .sim-bar { padding: 8px 10px; }
+      .sim-title { font-size: 0.72rem; }
+      .sim-form { padding: 8px 10px; }
+      .sim-input { min-width: 0; font-size: 0.84rem; }
+      .combo-grid { grid-template-columns: 1fr; max-height: 300px; }
+      .combo-card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="glass">
+      <a class="brand" data-view="overview" href="#overview">
+        <img src="pack_icon.png" alt="ChatPlus" />
+        <span>ChatPlus</span>
+      </a>
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-view="overview" type="button">Overview</button>
+        <button class="nav-tab" data-view="emojis" type="button">Emojis</button>
+        <button class="nav-tab" data-view="commands" type="button">Commands</button>
+        <button class="nav-tab" data-view="moods" type="button">Moods</button>
+        <button class="nav-tab" data-view="colours" type="button">Colours</button>
+        <button class="nav-tab" data-view="features" type="button">Features</button>
+      </div>
+      <button id="langBtn" class="theme-btn" type="button" aria-label="Toggle language" title="Switch language (EN / ID)" style="width:auto;padding:0 9px;font-size:0.74rem;font-weight:700;letter-spacing:0.03em;">EN</button>
+      <button id="themeBtn" class="theme-btn" type="button" aria-label="Toggle theme" title="Toggle light / dark mode">
+        <svg id="themeIcon" viewBox="0 0 24 24"></svg>
+      </button>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- OVERVIEW -->
+    <section id="view-overview" class="view active">
+      <div class="hero glass stagger">
+        <img class="hero-icon" src="pack_icon.png" alt="ChatPlus icon" />
+        <div class="hero-text">
+          <div class="eyebrow">Minecraft Bedrock · Version 1.0.0</div>
+          <h1>ChatPlus Guide</h1>
+          <p>3D speech bubbles, expressive moods and combos, 3,966 MonaFont pixel emojis with <code>:shortcodes:</code>, Echo Counter, Watch-Words, MC Day &amp; Time timestamps, and Mobile chat tools.</p>
+          <div class="meta-row">
+            <span class="chip"><strong>3,966</strong> MonaFont emojis</span>
+            <span class="chip"><strong>6,519</strong> shortcodes</span>
+            <span class="chip"><strong>17</strong> moods</span>
+            <span class="chip"><strong>0.71 MB</strong> addon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento">
+        <button class="quick-card glass bento-2 stagger" type="button" data-go="emojis">
+          <div class="qc-head"><span class="qc-title">Emoji Keyboard</span><span class="qc-arrow">→</span></div>
+          <p class="qc-desc">All 3,966 in-game MonaFont pixel sprites in standard order with skin-tone filtering and paste search.</p>
+        </button>
+        <button class="quick-card glass bento-2 stagger" type="button" data-go="commands">
+          <div class="qc-head"><span class="qc-title">Commands</span><span class="qc-arrow">→</span></div>
+          <p class="qc-desc">Settings, interactive guide, Emoji Books, quick coordinates, and private whispers.</p>
+        </button>
+        <button class="quick-card glass bento-2 stagger" type="button" data-go="moods">
+          <div class="qc-head"><span class="qc-title">Moods &amp; Combos</span><span class="qc-arrow">→</span></div>
+          <p class="qc-desc">Live bubble tester, 17 moods, particles, sounds, and 1,925+ order-independent combinations.</p>
+        </button>
+        <button class="quick-card glass bento-3 stagger" type="button" data-go="colours">
+          <div class="qc-head"><span class="qc-title">Colours &amp; Hex Picker</span><span class="qc-arrow">→</span></div>
+          <p class="qc-desc">Interactive colour wheel with live bubble preview, auto-contrast hint, classic &amp; material codes.</p>
+        </button>
+        <button class="quick-card glass bento-3 stagger" type="button" data-go="features">
+          <div class="qc-head"><span class="qc-title">Features &amp; Mobile Tips</span><span class="qc-arrow">→</span></div>
+          <p class="qc-desc">Echo Counter, Watch-Words, MC Day &amp; Time badges, Hush Filter, and Mobile font setup.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- EMOJIS (100% MonaFont sprites!) -->
+    <section id="view-emojis" class="view">
+      <div class="view-head">
+        <h2>Emoji Keyboard</h2>
+        <p class="view-sub">Rendered directly from ChatPlus's <strong>MonaFont</strong> pixel sheets — zero missing boxes. Paste an emoji like <code>🤪</code> to find its shortcode.</p>
+      </div>
+
+      <div class="kbd-shell glass stagger">
+        <div class="kbd-top">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="searchInput" class="search-input" type="search" placeholder="Search name or paste emoji (e.g. 🤪, cracking, heart)…" autocomplete="off" />
+          </div>
+          <div id="tonePicker" class="tone-picker" title="Skin tone">
+            <button type="button" class="tone-btn active" data-tone="0" title="Default"><span class="tone-dot" style="background:#f5c542"></span></button>
+            <button type="button" class="tone-btn" data-tone="1" title="Light"><span class="tone-dot" style="background:#f6d7b8"></span></button>
+            <button type="button" class="tone-btn" data-tone="2" title="Medium-light"><span class="tone-dot" style="background:#dfb892"></span></button>
+            <button type="button" class="tone-btn" data-tone="3" title="Medium"><span class="tone-dot" style="background:#bd8c64"></span></button>
+            <button type="button" class="tone-btn" data-tone="4" title="Medium-dark"><span class="tone-dot" style="background:#96623d"></span></button>
+            <button type="button" class="tone-btn" data-tone="5" title="Dark"><span class="tone-dot" style="background:#5a4438"></span></button>
+            <button type="button" class="tone-btn all-btn" data-tone="all" title="Show all tones">All</button>
+          </div>
+          <span id="emojiCount" class="emoji-count">Loading…</span>
+        </div>
+
+        <div id="catTabs" class="kbd-tabs"></div>
+
+        <div id="matchBanner" class="match-banner">
+          <span id="mbSlot" class="pv-slot"></span>
+          <div class="mb-info">
+            <div id="mbCode" class="mb-code">:zany_face:</div>
+            <div id="mbCat" class="mb-cat">Exact match · Smileys</div>
+          </div>
+          <button id="mbCopy" class="primary-btn" type="button">Copy</button>
+        </div>
+
+        <div id="kbdScroll" class="kbd-scroll">
+          <div class="empty-msg">Loading MonaFont emojis…</div>
+        </div>
+
+        <div class="kbd-preview">
+          <span id="pvSlot" class="pv-slot"></span>
+          <div class="pv-meta">
+            <div id="pvCode" class="pv-code">:grinning:</div>
+            <div id="pvCat" class="pv-cat">Smileys · Click any emoji to copy</div>
+          </div>
+          <button id="pvCopy" class="primary-btn" type="button">Copy :shortcode:</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMANDS -->
+    <section id="view-commands" class="view">
+      <div class="view-head">
+        <h2>Commands</h2>
+        <p class="view-sub">Click any code pill to copy it. Works with both slash commands and dot-slash chat shortcuts.</p>
+      </div>
+      <div class="table-wrap glass stagger">
+        <table>
+          <thead>
+            <tr><th>Command</th><th>What it does</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-cmd"><code>/bc:config</code><span class="or-sep">or</span><code>./config</code></td>
+              <td>Per-player settings: theme, shape, position, hex colours, sound, proximity, alerts, filters, and language.</td>
+              <td class="col-ex"><code>/bc:config</code></td>
+            </tr>
+            <tr>
+              <td class="col-cmd"><code>/bc:guide</code><span class="or-sep">or</span><code>./guide</code></td>
+              <td>Open the interactive in-game guide anytime.</td>
+              <td class="col-ex"><code>/bc:guide</code></td>
+            </tr>
+            <tr>
+              <td class="col-cmd"><code>/bc:emoji</code><span class="or-sep">or</span><code>./emoji</code></td>
+              <td>Get 2 Emoji Books (Vol.1 Main &amp; Vol.2 Skin); automatically replaces old copies.</td>
+              <td class="col-ex"><code>/bc:emoji</code></td>
+            </tr>
+            <tr>
+              <td class="col-cmd"><code>/bc:pos</code><span class="or-sep">or</span><code>./pos</code></td>
+              <td>Share XYZ coordinates and dimension in chat with an auto-contrast 3D bubble.</td>
+              <td class="col-ex"><code>./pos</code></td>
+            </tr>
+            <tr>
+              <td class="col-cmd"><code>./msg &lt;player&gt; &lt;text&gt;</code></td>
+              <td>Send a private whisper (shortcut: <code>@Player !text</code>).</td>
+              <td class="col-ex"><code>@Steve !at base</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MOODS -->
+    <section id="view-moods" class="view">
+      <div class="view-head">
+        <h2>Moods &amp; Combos</h2>
+        <p class="view-sub">Click a mood below to preview its live bubble animation, colour, and default phrase.</p>
+      </div>
+
+      <div class="sim-box glass stagger">
+        <div class="sim-bar">
+          <span class="sim-title">Live Chat Simulator (real Minecraft bubble textures)</span>
+          <div class="sim-opts">
+            <div id="simShapeWrap" class="glass-dd">
+              <input type="hidden" id="simShape" value="rounded" />
+              <button type="button" id="simShapeBtn" class="glass-dd-btn" aria-haspopup="listbox" aria-expanded="false">
+                <span id="simShapeLabel">Rounded</span>
+                <svg class="glass-dd-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+              </button>
+              <div class="glass-dd-menu" role="listbox" aria-label="Bubble shape">
+                <button type="button" class="glass-dd-item active" role="option" aria-selected="true" data-value="rounded"><span>Rounded</span><svg class="glass-dd-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+                <button type="button" class="glass-dd-item" role="option" aria-selected="false" data-value="circular"><span>Circular</span><svg class="glass-dd-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+                <button type="button" class="glass-dd-item" role="option" aria-selected="false" data-value="squared"><span>Squared</span><svg class="glass-dd-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+                <button type="button" class="glass-dd-item" role="option" aria-selected="false" data-value="cloud"><span>Cloud</span><svg class="glass-dd-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+                <button type="button" class="glass-dd-item" role="option" aria-selected="false" data-value="golden"><span>Golden</span><svg class="glass-dd-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button>
+              </div>
+            </div>
+            <button id="simToggleLog" class="ghost-btn" type="button" style="padding:4px 9px;font-size:0.76rem;">Hide Chat</button>
+            <button id="simClear" class="ghost-btn" type="button" style="padding:4px 9px;font-size:0.76rem;">Clear</button>
+          </div>
+        </div>
+        <div class="sim-scene">
+          <div id="simStage" class="sim-stage"></div>
+          <img src="textures/steve.png" alt="Steve" class="sim-steve" draggable="false" />
+          <div id="simLog" class="sim-log"></div>
+        </div>
+        <form id="simForm" class="sim-form">
+          <input id="simInput" class="sim-input" type="text" placeholder="Try: [love] hai :heart:  |  [rainbow] yay!  |  [ggreenblue] hi  |  [shimmer] shiny!" autocomplete="off" />
+          <button class="primary-btn" type="submit">Send</button>
+        </form>
+        <div style="padding:8px 12px 12px;border-top:1px solid var(--stroke);background:var(--glass-subtle);border-radius:0 0 18px 18px;">
+          <div style="font-size:0.72rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Quick Moods (click to send)</div>
+          <div id="moodPills" class="mood-pills" style="margin-top:0;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card glass stagger">
+          <h3>Core moods</h3>
+          <div class="tag-row">
+            <code>[happy]</code><code>[love]</code><code>[angry]</code><code>[sad]</code><code>[judge]</code>
+            <code>[joke]</code><code>[disgust]</code><code>[surprise]</code><code>[cry]</code><code>[anxiety]</code>
+          </div>
+          <p style="margin-top:10px;">Sky lightning for <code>[angry]</code>, temporary rain for <code>[sad]</code> &amp; <code>[cry]</code>, rimshot &amp; goat SFX for <code>[joke]</code>, and automatic <code>[disgust]</code> on Hunger, Nausea &amp; rotten foods.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>More moods &amp; shapes</h3>
+          <div class="tag-row">
+            <code>[shout]</code><code>[yell]</code><code>[shy]</code><code>[blush]</code><code>[cool]</code><code>[flex]</code>
+            <code>[sleepy]</code><code>[tired]</code><code>[party]</code><code>[cold]</code><code>[hot]</code><code>[think]</code>
+          </div>
+          <p style="margin-top:10px;"><code>[shout]</code> uses the spiky bubble, <code>[think]</code> / <code>[cloud]</code> uses the floating cloud bubble, plus <code>[animloop1]..[animloop4]</code> and <code>[bchatoff]</code>.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>Sample combos (1,925+)</h3>
+          <p><code>[sad][happy]</code> → happy tears</p>
+          <p><code>[angry][love]</code> → B-BAKA!!</p>
+          <p><code>[cry][joke]</code> → LMAO</p>
+          <p><code>[angry][cry][sad]</code> → SO DONE!!</p>
+          <p style="margin-top:8px;font-size:0.79rem;">See all <strong>71 curated combos</strong> in the interactive list below — click any combo to preview it.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>Placeholders &amp; mentions</h3>
+          <p><code>{hp}</code> health · <code>{pos}</code> XYZ coordinates · <code>{dim}</code> dimension</p>
+          <p><code>@PlayerName</code> highlights the player, plays their ping sound, and shakes their latest bubble.</p>
+          <p>Send a mood tag alone (e.g. <code>[love]</code>) to show its default expression.</p>
+        </div>
+      </div>
+      <div class="combo-card glass stagger">
+        <div class="combo-head">
+          <h3><span id="comboHeadingLabel">Moods &amp; Curated Combos</span> (<span id="comboCount">88</span>) — <span id="comboHintLabel">click to preview</span></h3>
+          <div class="combo-filters" id="comboFilters">
+            <button type="button" class="combo-fbtn active" data-n="all">All</button>
+            <button type="button" class="combo-fbtn" data-n="1">1 Mood</button>
+            <button type="button" class="combo-fbtn" data-n="2">2 Moods</button>
+            <button type="button" class="combo-fbtn" data-n="3">3 Moods</button>
+            <button type="button" class="combo-fbtn" data-n="4">4 Moods</button>
+          </div>
+        </div>
+        <div id="comboGrid" class="combo-grid"></div>
+      </div>
+    </section>
+
+    <!-- COLOURS (with interactive Color Wheel!) -->
+    <section id="view-colours" class="view">
+      <div class="view-head">
+        <h2>Colours &amp; Formatting</h2>
+        <p class="view-sub">Pick any hex colour for your custom bubble or chat text, or click a classic <code>&amp;</code> swatch to copy.</p>
+      </div>
+
+      <div class="picker-grid glass stagger">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <div id="lblBubbleColor" style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Bubble colour</div>
+            <div class="color-wheel-wrap">
+              <input id="colorPicker" class="color-input" type="color" value="#3b82f6" aria-label="Pick bubble colour" />
+              <div class="hex-controls">
+                <div class="hex-row">
+                  <input id="hexField" class="hex-field" type="text" value="#3b82f6" maxlength="7" aria-label="Bubble hex value" />
+                  <button id="copyHexChat" class="primary-btn" type="button">Copy &amp;#hex</button>
+                  <button id="copyHexRaw" class="ghost-btn" type="button">Copy #hex</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--stroke);padding-top:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <span id="lblTextColor" style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Text colour</span>
+              <div class="combo-filters" id="textModeBtns">
+                <button type="button" class="combo-fbtn active" data-tmode="auto" id="btnTextAuto">Auto Contrast</button>
+                <button type="button" class="combo-fbtn" data-tmode="custom" id="btnTextCustom">Custom</button>
+              </div>
+            </div>
+            <div id="customTextRow" class="color-wheel-wrap" style="display:none;margin-bottom:6px;">
+              <input id="textColorPicker" class="color-input" type="color" value="#ffffff" aria-label="Pick text colour" style="width:40px;height:40px;" />
+              <div class="hex-controls">
+                <div class="hex-row">
+                  <input id="textHexField" class="hex-field" type="text" value="#ffffff" maxlength="7" aria-label="Text hex value" />
+                  <button id="copyTextHex" class="ghost-btn" type="button">Copy #hex</button>
+                </div>
+              </div>
+            </div>
+            <div id="contrastHint" style="font-size:0.78rem;color:var(--muted);">Auto font contrast: light text recommended</div>
+          </div>
+        </div>
+        <div class="bubble-wrap">
+          <div id="colorBubble" class="mc-bubble" style="background:#3b82f6;color:#ffffff;">Hello world!</div>
+        </div>
+      </div>
+
+      <div id="swatchGrid" class="swatches stagger"></div>
+
+      <div class="card glass stagger" style="margin-bottom:12px;">
+        <h3 id="matColorsHeading">Bedrock Material &amp; Special Colours (&amp;g–&amp;w)</h3>
+        <div id="materialSwatchGrid" class="swatches" style="margin-bottom:0;margin-top:10px;"></div>
+      </div>
+
+      <div class="card glass stagger">
+        <h3 id="fmtHeading">Formatting codes &amp; effects</h3>
+        <div class="tag-row">
+          <code>[rainbow]</code><code>[shimmer]</code><code>[ggreenblue]</code><code>[gredyellow]</code>
+          <code>[glitch]</code><code>&amp;#RRGGBB</code>
+        </div>
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table>
+            <thead><tr><th>Code</th><th>Name</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><code>&amp;k</code> / <code>§k</code></td><td>obfuscated</td><td>Animated random characters</td></tr>
+              <tr><td><code>&amp;l</code> / <code>§l</code></td><td>bold</td><td>Bold text</td></tr>
+              <tr><td><code>&amp;o</code> / <code>§o</code></td><td>italic</td><td>Italic text</td></tr>
+              <tr><td><code>&amp;r</code> / <code>§r</code></td><td>reset</td><td>Reset colour &amp; formatting</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES (Balanced 2x4 grid) -->
+    <section id="view-features" class="view">
+      <div class="view-head">
+        <h2>Features &amp; QoL</h2>
+        <p class="view-sub">Everything packed into ChatPlus for mobile and Windows players.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card glass stagger">
+          <h3>Auto-Sleep &amp; AFK Status</h3>
+          <p>Lying in a bed keeps a floating bubble with animated <strong>Zzz</strong> letters above you. Going idle automatically displays an animated <strong>AFK...</strong> bubble so friends know you stepped away.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>Auto-Disgust &amp; Environment Effects</h3>
+          <p>Eating rotten flesh, pufferfish, spider eye, or getting <em>Hunger / Nausea</em> automatically triggers <code>[disgust]</code>. Weather and effects react to moods too: rain for <code>[sad]</code> / <code>[cry]</code>, lightning for <code>[angry]</code>, and freezing for <code>[cold]</code>.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>Interactive Bubbles &amp; Quick React</h3>
+          <p>Punch any bubble to trigger a shake animation with pixel particles. Right-click (or interact with) another player's bubble to send an instant MonaFont emoji reaction.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>Echo Counter</h3>
+          <p>Repeating the same message merges into a single bubble with a corner badge shifting from green → amber → orange → crimson with a scale pop-up.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>Watch-Words &amp; Smart Ping</h3>
+          <p>Add comma-separated keywords in <code>/bc:config</code> under <strong>Alerts &amp; Filter</strong> to highlight matches, play a customizable ping sound (Chime, Bubble Pop, Amethyst, Bell, Pling), and trigger an action-bar toast.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>Timestamps, Whisper &amp; Hush Filter</h3>
+          <p>Choose real 24h/12h clock time with UTC offset or in-game <strong>MC Day &amp; Time</strong> (<code>D12 08:15</code>). Whisper privately with <code>@Player !text</code>, share coordinates via <code>/bc:pos</code>, and mute players or filter words privately.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>Cross-Surface Emoji Shortcodes</h3>
+          <p>All <strong>3,966</strong> MonaFont emojis (<strong>6,519</strong> JoyPixels + Emojibase shortcodes) work in <strong>Chat</strong>, <strong>Signs</strong>, <strong>Anvils / Item Renames</strong>, and <strong>Book &amp; Quill</strong> — complete with a Sign Emoji Picker button plus <code>Auto Emoji Shortcodes</code> and <code>Bedrock Shortcode Priority</code> toggles in <code>/bc:config</code>.</p>
+        </div>
+        <div class="card glass stagger">
+          <h3>Mobile QoL &amp; Emoji Tip</h3>
+          <p>Chat bar adds thin pixel icons for Undo/Redo history and ←/→ autocomplete cycling, keeps chat open when hurt, and supports 512-char messages. If Mobile chat shows <code>?</code>, open Chat → <code>⚙</code> → set <strong>Font</strong> to <strong>Default / Minecraft</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      ChatPlus v1.0.0 for Minecraft Bedrock Edition · Shortcodes work in Chat, Signs, Anvils &amp; Book and Quill<br/>
+      Bitmap emoji font by MonaFont · Shortcode mapping from JoyPixels &amp; Emojibase
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">Copied</div>
+
+  <script>
+    // Toast
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1500);
+    }
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast(`Copied ${text}`);
+    }
+
+    // Click-to-copy on any <code> tag
+    document.addEventListener("click", (e) => {
+      const codeEl = e.target.closest("code");
+      if (codeEl && codeEl.textContent.trim()) {
+        copyText(codeEl.textContent.trim());
+      }
+    });
+
+    // Theme toggle
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+    const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+    function setTheme(t) {
+      root.setAttribute("data-theme", t);
+      themeIcon.innerHTML = t === "dark" ? SUN : MOON;
+      try { localStorage.setItem("chatplus-theme", t); } catch {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem("chatplus-theme"); } catch { return null; } })();
+    setTheme(savedTheme || (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    themeBtn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+    // Per-menu navigation
+    const VALID_VIEWS = ["overview", "emojis", "commands", "moods", "colours", "features"];
+    function showView(name, pushHash = true) {
+      const target = VALID_VIEWS.includes(name) ? name : "overview";
+      document.querySelectorAll(".view").forEach((el) => el.classList.toggle("active", el.id === `view-${target}`));
+      document.querySelectorAll(".nav-tab").forEach((el) => el.classList.toggle("active", el.dataset.view === target));
+      if (pushHash) history.replaceState(null, "", `#${target}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    document.querySelectorAll("[data-view]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); showView(el.dataset.view); }));
+    document.querySelectorAll("[data-go]").forEach((el) => el.addEventListener("click", () => showView(el.dataset.go)));
+    window.addEventListener("hashchange", () => showView(location.hash.replace("#", ""), false));
+    if (location.hash) showView(location.hash.replace("#", ""), false);
+
+    // MonaFont sprite helper (exact in-game glyphs!)
+    function makeSprite(pua, size = 28) {
+      const el = document.createElement("span");
+      el.className = "mf-emoji";
+      el.style.width = `${size}px`;
+      el.style.height = `${size}px`;
+      if (pua && pua.length === 4) {
+        const sheet = pua.slice(0, 2).toUpperCase();
+        const idx = parseInt(pua.slice(2, 4), 16);
+        const col = idx % 16;
+        const row = Math.floor(idx / 16);
+        el.style.backgroundImage = `url("font/glyph_${sheet}.png")`;
+        el.style.backgroundPosition = `${(col / 15) * 100}% ${(row / 15) * 100}%`;
+      }
+      return el;
+    }
+
+    // Category icon PUA codes (exact MonaFont!)
+    const CAT_TAB_PUA = {
+      "All": "F115",             // globe/default
+      "Smileys": "E670",
+      "People": "F2EC",
+      "Animals & Nature": "EC16",
+      "Food & Drink": "ED81",
+      "Activity": "E571",
+      "Travel & Places": "E3F1",
+      "Objects": "E75F",
+      "Symbols": "F19F",
+      "Flags": "E207"
+    };
+
+    const normEmoji = (s) => (s || "").replace(/\uFE0F/g, "").replace(/\uFE0E/g, "").trim();
+    let allItems = [];
+    let categories = [];
+    let activeCat = "Smileys";
+    let activeTone = 0;
+    let currentPreview = null;
+    let exactMatch = null;
+
+    const searchInput = document.getElementById("searchInput");
+    const tonePicker = document.getElementById("tonePicker");
+    const catTabs = document.getElementById("catTabs");
+    const kbdScroll = document.getElementById("kbdScroll");
+    const emojiCount = document.getElementById("emojiCount");
+    const matchBanner = document.getElementById("matchBanner");
+    const mbSlot = document.getElementById("mbSlot");
+    const mbCode = document.getElementById("mbCode");
+    const mbCat = document.getElementById("mbCat");
+    const mbCopy = document.getElementById("mbCopy");
+    const pvSlot = document.getElementById("pvSlot");
+    const pvCode = document.getElementById("pvCode");
+    const pvCat = document.getElementById("pvCat");
+    const pvCopy = document.getElementById("pvCopy");
+
+    function renderSlot(slotEl, item, size) {
+      slotEl.innerHTML = "";
+      if (item && item[4]) slotEl.appendChild(makeSprite(item[4], size));
+      else if (item) slotEl.textContent = item[0];
+    }
+
+    function setPreview(item) {
+      currentPreview = item;
+      renderSlot(pvSlot, item, 32);
+      pvCode.textContent = `:${item[1]}:`;
+      pvCat.textContent = `${item[2]} · Click any emoji to copy`;
+    }
+
+    function buildTabs() {
+      const list = ["All", ...categories];
+      catTabs.innerHTML = "";
+      for (const cat of list) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-tab" + (cat === activeCat ? " active" : "");
+        const firstInCat = allItems.find((it) => it[2] === cat && it[3] === 0 && it[4]);
+        const iconPua = firstInCat ? firstInCat[4] : CAT_TAB_PUA[cat];
+        if (cat !== "All" && iconPua) btn.appendChild(makeSprite(iconPua, 18));
+        const label = document.createElement("span");
+        label.textContent = cat;
+        btn.appendChild(label);
+        btn.addEventListener("click", () => {
+          activeCat = cat;
+          document.querySelectorAll(".cat-tab").forEach((el) => el.classList.toggle("active", el === btn));
+          renderKeyboard();
+          kbdScroll.scrollTop = 0;
+        });
+        catTabs.appendChild(btn);
+      }
+    }
+
+    function renderKeyboard() {
+      const rawQ = searchInput.value.trim();
+      const qLower = rawQ.toLowerCase().replace(/:/g, "");
+      const qNorm = normEmoji(rawQ);
+      const hasNonAscii = /[^\x00-\x7F]/.test(rawQ);
+
+      exactMatch = null;
+      if (rawQ && hasNonAscii) {
+        exactMatch = allItems.find(([em]) => normEmoji(em) === qNorm) || null;
+      }
+      if (exactMatch) {
+        renderSlot(mbSlot, exactMatch, 34);
+        mbCode.textContent = `:${exactMatch[1]}:`;
+        mbCat.textContent = `Exact match · ${exactMatch[2]}`;
+        matchBanner.classList.add("show");
+        setPreview(exactMatch);
+      } else {
+        matchBanner.classList.remove("show");
+      }
+
+      const byBaseCode = new Map();
+      if (activeTone !== "all" && activeTone !== 0) {
+        for (const item of allItems) {
+          if (item[3] === activeTone) {
+            const base = item[1].replace(/_tone[1-5](?=$|_)/g, "");
+            if (!byBaseCode.has(base)) byBaseCode.set(base, item);
+          }
+        }
+      }
+
+      const filtered = [];
+      for (const item of allItems) {
+        const [em, code, cat, tone = 0] = item;
+        if (!rawQ) {
+          if (activeCat !== "All" && cat !== activeCat) continue;
+          if (activeTone === "all") filtered.push(item);
+          else if (activeTone === 0) { if (tone === 0) filtered.push(item); }
+          else if (tone === 0) {
+            const base = code.replace(/_tone[1-5](?=$|_)/g, "");
+            filtered.push(byBaseCode.get(base) || item);
+          }
+          continue;
+        }
+        if (hasNonAscii) {
+          if (normEmoji(em).includes(qNorm) || code.includes(qLower)) filtered.push(item);
+        } else if (code.includes(qLower)) {
+          if (activeTone === "all" || (activeTone === 0 ? tone === 0 : (tone === activeTone || tone === 0))) {
+            filtered.push(item);
+          }
+        }
+      }
+
+      emojiCount.textContent = `${filtered.length.toLocaleString()}`;
+      kbdScroll.innerHTML = "";
+      if (filtered.length === 0) {
+        kbdScroll.innerHTML = `<div class="empty-msg">No emoji found for <code>${rawQ.replace(/</g, "&lt;")}</code></div>`;
+        return;
+      }
+
+      const groups = new Map();
+      for (const item of filtered) {
+        if (!groups.has(item[2])) groups.set(item[2], []);
+        groups.get(item[2]).push(item);
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const [cat, items] of groups) {
+        const h = document.createElement("div");
+        h.className = "kbd-cat-heading";
+        h.innerHTML = `<span>${cat}</span><span>${items.length}</span>`;
+        frag.appendChild(h);
+
+        const grid = document.createElement("div");
+        grid.className = "kbd-grid";
+        for (const item of items) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "key-btn";
+          b.title = `:${item[1]}:`;
+          if (item[4]) b.appendChild(makeSprite(item[4], 26));
+          else b.textContent = item[0];
+          b.addEventListener("mouseenter", () => setPreview(item));
+          b.addEventListener("focus", () => setPreview(item));
+          b.addEventListener("click", () => { setPreview(item); copyText(`:${item[1]}:`); });
+          grid.appendChild(b);
+        }
+        frag.appendChild(grid);
+      }
+      kbdScroll.appendChild(frag);
+      if (!exactMatch && filtered.length > 0 && !currentPreview) setPreview(filtered[0]);
+    }
+
+    mbCopy.addEventListener("click", () => { if (exactMatch) copyText(`:${exactMatch[1]}:`); });
+    pvCopy.addEventListener("click", () => { if (currentPreview) copyText(`:${currentPreview[1]}:`); });
+    searchInput.addEventListener("input", renderKeyboard);
+    tonePicker.querySelectorAll(".tone-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const raw = btn.dataset.tone;
+        activeTone = raw === "all" ? "all" : Number(raw);
+        tonePicker.querySelectorAll(".tone-btn").forEach((el) => el.classList.toggle("active", el === btn));
+        renderKeyboard();
+      });
+    });
+
+    // True Minecraft bc:tint Canvas multiplier (tints border + fill + arrow identically to in-game!)
+    const rawTexCache = new Map();
+    const tintedTexCache = new Map();
+    function loadTexImg(src) {
+      if (rawTexCache.has(src)) return rawTexCache.get(src);
+      const p = new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+      rawTexCache.set(src, p);
+      return p;
+    }
+    async function getTintedDataUrl(src, hex) {
+      const h = (hex || "#ffffff").toLowerCase();
+      if (h === "#ffffff") return src;
+      const key = `${src}|${h}`;
+      if (tintedTexCache.has(key)) return tintedTexCache.get(key);
+      const im = await loadTexImg(src);
+      if (!im) return src;
+      const c = document.createElement("canvas");
+      c.width = im.width; c.height = im.height;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(im, 0, 0);
+      const imgData = ctx.getImageData(0, 0, c.width, c.height);
+      const d = imgData.data;
+      const tr = parseInt(h.slice(1, 3), 16) / 255;
+      const tg = parseInt(h.slice(3, 5), 16) / 255;
+      const tb = parseInt(h.slice(5, 7), 16) / 255;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] === 0) continue;
+        // Exact Minecraft tint blend: dark border shifts to darker shade of tint!
+        d[i] = Math.round(d[i] * tr);
+        d[i + 1] = Math.round(d[i + 1] * tg);
+        d[i + 2] = Math.round(d[i + 2] * tb);
+      }
+      ctx.putImageData(imgData, 0, 0);
+      const url = c.toDataURL("image/png");
+      tintedTexCache.set(key, url);
+      return url;
+    }
+    async function applyBubbleSkin(el, shapeKey, hex) {
+      const base = shapeKey === "golden" ? "balloon_golden_rounded" : `balloon_classic_${shapeKey || "rounded"}`;
+      const boxUrl = await getTintedDataUrl(`textures/${base}_box.png`, hex);
+      const arrUrl = await getTintedDataUrl(`textures/${base}_arrow.png`, hex);
+      el.style.setProperty("--b-box", `url("${boxUrl}")`);
+      el.style.setProperty("--b-arrow", `url("${arrUrl}")`);
+    }
+
+    // Spawn real pixel particles from bc_particles.png (4 cols x 2 rows)
+    const MOOD_PART_CELL = {
+      "[happy]": [0, 0], "[love]": [1, 0], "[angry]": [2, 0], "[sad]": [3, 0],
+      "[joke]": [0, 1], "[cry]": [3, 0], "[cold]": [2, 1], "[hot]": [2, 0],
+      "[shout]": [2, 0], "[party]": [1, 1], "[disgust]": [3, 1]
+    };
+    function spawnParticles(hostEl, moodLabel) {
+      const cell = MOOD_PART_CELL[moodLabel];
+      if (!cell) return;
+      const [col, row] = cell;
+      for (let i = 0; i < 8; i++) {
+        const pt = document.createElement("span");
+        pt.className = "mc-particle";
+        const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+        const dist = 28 + Math.random() * 26;
+        pt.style.left = `${40 + Math.random() * 20}%`;
+        pt.style.top = `${30 + Math.random() * 35}%`;
+        pt.style.setProperty("--dx", `${Math.cos(ang) * dist}px`);
+        pt.style.setProperty("--dy", `${Math.sin(ang) * dist - 10}px`);
+        pt.style.backgroundPosition = `${(col / 3) * 100}% ${row * 100}%`;
+        hostEl.appendChild(pt);
+        setTimeout(() => pt.remove(), 980);
+      }
+    }
+
+    // Live Mood Bubble Tester (real Minecraft texture + true multiply tint!)
+    const MOOD_DEMOS = [
+      { label: "[happy]", text: "yay!", bg: "#fff09c", fg: "#6e4b00", cls: "anim-bounce", shape: "rounded" },
+      { label: "[love]", text: "love u!", bg: "#ffd6ea", fg: "#7a1442", cls: "anim-bounce", shape: "rounded" },
+      { label: "[angry]", text: "HEY!!!", bg: "#ff8888", fg: "#4a0000", cls: "anim-shake", shape: "rounded" },
+      { label: "[sad]", text: "T_T", bg: "#cce0ff", fg: "#183b75", cls: "anim-float", shape: "rounded" },
+      { label: "[joke]", text: "ba-dum-tss!", bg: "#ffe3b8", fg: "#693500", cls: "anim-wobble", shape: "rounded" },
+      { label: "[shout]", text: "STOP!!", bg: "#ffece0", fg: "#8c1d00", cls: "anim-shake", shape: "spiky" },
+      { label: "[think]", text: "hmm...", bg: "#f4f6fa", fg: "#283040", cls: "anim-float", shape: "cloud" },
+      { label: "[cold]", text: "brrr", bg: "#d9f4ff", fg: "#0e4d64", cls: "anim-shake", shape: "rounded" },
+      { label: "[hot]", text: "phew!", bg: "#ffd9c2", fg: "#7a2700", cls: "anim-float", shape: "rounded" }
+    ];
+    const moodPills = document.getElementById("moodPills");
+    MOOD_DEMOS.forEach((m, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mood-pill" + (i === 0 ? " active" : "");
+      btn.textContent = m.label;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mood-pill").forEach((el) => el.classList.toggle("active", el === btn));
+        sendSimulated(`${m.label} ${m.text}`);
+      });
+      moodPills.appendChild(btn);
+    });
+
+    // Interactive Chat Simulator (parses :shortcodes:, moods, &colours, Echo Counter, particles!)
+    const kbdTabsEl = document.getElementById("catTabs");
+    if (kbdTabsEl) {
+      kbdTabsEl.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          kbdTabsEl.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    }
+    const simStage = document.getElementById("simStage");
+    const simLog = document.getElementById("simLog");
+    const simForm = document.getElementById("simForm");
+    const simInput = document.getElementById("simInput");
+    const simShape = document.getElementById("simShape");
+    const simShapeWrap = document.getElementById("simShapeWrap");
+    const simShapeBtn = document.getElementById("simShapeBtn");
+    const simShapeLabel = document.getElementById("simShapeLabel");
+    simShapeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = simShapeWrap.classList.toggle("open");
+      simShapeBtn.setAttribute("aria-expanded", String(open));
+    });
+    simShapeWrap.querySelectorAll(".glass-dd-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        simShape.value = item.dataset.value;
+        simShapeLabel.textContent = item.querySelector("span").textContent;
+        simShapeWrap.querySelectorAll(".glass-dd-item").forEach((el) => {
+          const isAct = el === item;
+          el.classList.toggle("active", isAct);
+          el.setAttribute("aria-selected", String(isAct));
+        });
+        simShapeWrap.classList.remove("open");
+        simShapeBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (!simShapeWrap.contains(e.target)) {
+        simShapeWrap.classList.remove("open");
+        simShapeBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && simShapeWrap.classList.contains("open")) {
+        simShapeWrap.classList.remove("open");
+        simShapeBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    const simToggleLog = document.getElementById("simToggleLog");
+    const simClear = document.getElementById("simClear");
+    simToggleLog.addEventListener("click", () => {
+      const hidden = simLog.classList.toggle("hidden");
+      simToggleLog.textContent = currentLang === "id" ? (hidden ? "Buka Chat" : "Tutup Chat") : (hidden ? "Show Chat" : "Hide Chat");
+    });
+    const SIM_COLORS = {
+      "0":"#000000","1":"#0000AA","2":"#00AA00","3":"#00AAAA","4":"#AA0000","5":"#AA00AA","6":"#FFAA00","7":"#AAAAAA",
+      "8":"#555555","9":"#5555FF","a":"#55FF55","b":"#55FFFF","c":"#FF5555","d":"#FF55FF","e":"#FFFF55","f":"#FFFFFF"
+    };
+    const shortcodeToPua = new Map();
+    let simBubbles = []; // max 3 stacked
+    let lastSimNorm = "";
+    let lastSimEcho = 1;
+
+    // Real bc_font.png (128x128, 16x16 ASCII cells) tinted sprite helper
+    const fontSheetCache = new Map();
+    async function getTintedFontSheet(hex) {
+      const h = (hex || "#181a1f").toLowerCase();
+      if (fontSheetCache.has(h)) return fontSheetCache.get(h);
+      const im = await loadTexImg("textures/bc_font.png");
+      if (!im) return "textures/bc_font.png";
+      const c = document.createElement("canvas");
+      c.width = im.width; c.height = im.height;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(im, 0, 0);
+      const imgData = ctx.getImageData(0, 0, c.width, c.height);
+      const d = imgData.data;
+      const tr = parseInt(h.slice(1, 3), 16);
+      const tg = parseInt(h.slice(3, 5), 16);
+      const tb = parseInt(h.slice(5, 7), 16);
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 10) continue;
+        // bc_font.png has black glyphs on transparent bg -> set RGB directly!
+        d[i] = tr;
+        d[i + 1] = tg;
+        d[i + 2] = tb;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      const url = c.toDataURL("image/png");
+      fontSheetCache.set(h, url);
+      return url;
+    }
+
+    // Per-character masked bc_font.png for live animated [rainbow] / [shimmer] / gradients!
+    const fxSpanRegistry = [];
+    function appendMaskedFxChars(container, text, fxType, baseHex) {
+      const wrap = document.createElement("span");
+      wrap.className = "bc-word";
+      for (let idx = 0; idx < text.length; idx++) {
+        const ch = text[idx];
+        const code = ch.charCodeAt(0);
+        if (code === 32) {
+          const sp = document.createElement("span");
+          sp.style.display = "inline-block";
+          sp.style.width = "6px";
+          wrap.appendChild(sp);
+          continue;
+        }
+        if (code >= 33 && code <= 126) {
+          const col = code % 16;
+          const row = Math.floor(code / 16);
+          const sp = document.createElement("span");
+          sp.className = "bc-char";
+          sp.style.backgroundImage = "none";
+          sp.style.backgroundColor = baseHex || "#181a1f";
+          sp.style.webkitMaskImage = 'url("textures/bc_font.png")';
+          sp.style.maskImage = 'url("textures/bc_font.png")';
+          sp.style.webkitMaskSize = "1600% 1600%";
+          sp.style.maskSize = "1600% 1600%";
+          sp.style.webkitMaskRepeat = "no-repeat";
+          sp.style.maskRepeat = "no-repeat";
+          const pos = `${(col / 15) * 100}% ${(row / 15) * 100}%`;
+          sp.style.webkitMaskPosition = pos;
+          sp.style.maskPosition = pos;
+          if ("!.,:;i|".includes(ch)) sp.style.width = "5px";
+          else if ("'`l".includes(ch)) sp.style.width = "6px";
+          else if ("I[]t".includes(ch)) sp.style.width = "8px";
+          else sp.style.width = "10px";
+          wrap.appendChild(sp);
+          fxSpanRegistry.push({ el: sp, i: idx, fx: fxType, base: baseHex || "#181a1f" });
+        }
+      }
+      container.appendChild(wrap);
+    }
+
+    // Exact Minecraft balloon_chars.render_controllers.json animation loop
+    const hexToRgb = (h) => [parseInt(h.slice(1,3),16)/255, parseInt(h.slice(3,5),16)/255, parseInt(h.slice(5,7),16)/255];
+    setInterval(() => {
+      const t = performance.now() / 1000;
+      for (let k = fxSpanRegistry.length - 1; k >= 0; k--) {
+        const item = fxSpanRegistry[k];
+        if (!item.el.isConnected) { fxSpanRegistry.splice(k, 1); continue; }
+        const deg = Math.PI / 180;
+        let r = 0, g = 0, b = 0;
+        if (item.fx === "rainbow") {
+          r = 0.5 + 0.5 * Math.sin((t * 240 + item.i * 25) * deg);
+          g = 0.5 + 0.5 * Math.sin((t * 240 + item.i * 25 + 120) * deg);
+          b = 0.5 + 0.5 * Math.sin((t * 240 + item.i * 25 + 240) * deg);
+        } else if (item.fx === "ggreenblue") {
+          const w = 0.5 + 0.5 * Math.sin((t * 180 + item.i * 28) * deg);
+          r = 0.15; g = 0.55 + 0.4 * w; b = 1.0 - 0.6 * w;
+        } else if (item.fx === "gredyellow") {
+          const w = 0.5 + 0.5 * Math.sin((t * 180 + item.i * 28) * deg);
+          r = 1.0; g = 0.22 + 0.68 * w; b = 0.16;
+        } else if (item.fx === "shimmer") {
+          const [br, bg, bb] = hexToRgb(item.base.length === 7 ? item.base : "#181a1f");
+          const s = Math.pow(Math.max(0, Math.sin((t * 220 - item.i * 28) * deg)), 4);
+          r = br + (1.0 - br) * s;
+          g = bg + (0.96 - bg) * s;
+          b = bb + (0.85 - bb) * s;
+        }
+        item.el.style.backgroundColor = `rgb(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)})`;
+      }
+    }, 33);
+
+    function appendBcFontChars(container, text, hex) {
+      const wrap = document.createElement("span");
+      wrap.className = "bc-word";
+      getTintedFontSheet(hex).then((sheetUrl) => {
+        for (const ch of text) {
+          const code = ch.charCodeAt(0);
+          if (code === 32) {
+            const sp = document.createElement("span");
+            sp.style.display = "inline-block";
+            sp.style.width = "6px";
+            wrap.appendChild(sp);
+            continue;
+          }
+          if (code >= 33 && code <= 126) {
+            const col = code % 16;
+            const row = Math.floor(code / 16);
+            const sp = document.createElement("span");
+            sp.className = "bc-char";
+            sp.style.backgroundImage = `url("${sheetUrl}")`;
+            sp.style.backgroundPosition = `${(col / 15) * 100}% ${(row / 15) * 100}%`;
+            // Tight proportional kerning like Minecraft ChatPlus
+            if ("!.,:;i|".includes(ch)) sp.style.width = "5px";
+            else if ("'`l".includes(ch)) sp.style.width = "6px";
+            else if ("I[]t".includes(ch)) sp.style.width = "8px";
+            else sp.style.width = "10px";
+            wrap.appendChild(sp);
+          } else {
+            const fb = document.createElement("span");
+            fb.textContent = ch;
+            wrap.appendChild(fb);
+          }
+        }
+      });
+      container.appendChild(wrap);
+    }
+
+    function parseSimRich(text, defaultFg, useSpriteFont = false, ignoreInlineColor = false) {
+      const frag = document.createDocumentFragment();
+      const parts = text.split(/(:[a-z0-9_+-]+:)/gi);
+      let fg = ignoreInlineColor ? null : (defaultFg || "#181a1f");
+      for (const part of parts) {
+        if (!part) continue;
+        if (/^:[a-z0-9_+-]+:$/i.test(part)) {
+          const code = part.slice(1, -1).toLowerCase();
+          const pua = shortcodeToPua.get(code);
+          if (pua) {
+            frag.appendChild(makeSprite(pua, 18));
+            continue;
+          }
+        }
+        const tokens = part.split(/(&[0-9a-fr]|&#[0-9a-f]{6})/gi);
+        for (const tok of tokens) {
+          if (!tok) continue;
+          if (/^&#[0-9a-f]{6}$/i.test(tok)) { if (!ignoreInlineColor) fg = tok.slice(1); continue; }
+          if (/^&[0-9a-f]$/i.test(tok)) { if (!ignoreInlineColor) fg = SIM_COLORS[tok[1].toLowerCase()]; continue; }
+          if (/^&r$/i.test(tok)) { if (!ignoreInlineColor) fg = defaultFg || "#181a1f"; continue; }
+          if (useSpriteFont) {
+            appendBcFontChars(frag, tok, fg || "#181a1f");
+          } else {
+            const sp = document.createElement("span");
+            sp.textContent = tok;
+            if (!ignoreInlineColor && fg) sp.style.color = fg;
+            frag.appendChild(sp);
+          }
+        }
+      }
+      return frag;
+    }
+
+    // Synced directly from ChatManager.js (COMBO_DEFAULT_TEXTS, SINGLE_MOOD_TEXT, MOOD_MIX_PARTS)
+    const MOOD_TINT_MAP = {"angry": 16726843, "love": 16735400, "happy": 16767293, "sad": 6065382, "judge": 9406648, "joke": 16758531, "disgust": 7915600, "surprise": 6087142, "cry": 3900150, "anxiety": 10265519, "shout": 16733491, "shy": 16757702, "cool": 3718648, "sleepy": 8490232, "party": 16638023, "cold": 8246268, "hot": 16742959};
+    const MOOD_ALIAS = { judging: "judge", blush: "shy", flex: "cool", tired: "sleepy", celebrate: "party", yell: "shout" };
+    const SIM_COMBOS = {"angry+sad": "HUFF... T_T!!", "angry+cry": "WHY?! 😭!!", "angry+love": "B-BAKA!! ❤️", "angry+shy": "N-NOT MAD!! >///<", "angry+happy": "HECK YEAH!!!", "angry+party": "RAGE PARTY!!!", "angry+joke": "HAHA... GRRR!!", "angry+disgust": "EW!! GROSS!!", "angry+surprise": "WHAT THE—?!", "angry+shout": "AAAAHHH!!!", "angry+anxiety": "PANIC!! >_<", "angry+sleepy": "LET ME SLEEP!!", "happy+sad": "happy tears 😭", "cry+happy": "sob... yay? 😭", "cry+love": "miss u... 😭❤️", "love+sad": "miss u... T_T ❤️", "love+shy": "u-umm... ❤️", "love+party": "YAY ❤️🥳", "cool+shy": "heh... >///<", "cool+party": "LET'S GOOO 😎", "anxiety+surprise": "WAIT WHAT?!", "anxiety+sad": "oh no... T_T", "anxiety+cry": "NOOO 😭", "anxiety+shy": "um... uh oh...", "disgust+sad": "ugh... why... 🤢", "cry+disgust": "blegh... 😭🤮", "disgust+judge": "ew... seriously?", "judge+joke": "heh... really?", "happy+sleepy": "cozy... Zzz", "love+sleepy": "sweet dreams ❤️", "cry+joke": "LMAO 😭😭", "party+surprise": "OMG PARTY!!", "party+shout": "WOOOOO!!", "shy+surprise": "H-HUH?! >///<", "angry+cry+sad": "SO DONE!! 😭", "angry+happy+love": "I-IT'S NOT LOVE!! ❤️", "angry+love+shy": "B-BAKA!! >///< ❤️", "angry+party+shout": "CHAOS MODE!!", "angry+anxiety+surprise": "WHAT IS HAPPENING?!", "anxiety+cry+sad": "EVERYTHING IS FINE 😭", "anxiety+cry+sleepy": "exhausted... 😭", "cool+happy+party": "LEGENDARY VIBE 😎", "cool+love+shy": "h-hey... 😎❤️", "cry+happy+love": "SO HAPPY 😭❤️", "cry+happy+party": "TEARS OF JOY 😭", "cry+joke+sad": "laughing thru pain 😭", "disgust+judge+sad": "bro... seriously? 🤢", "happy+love+party": "BEST DAY EVER ❤️", "happy+love+shy": "awww!! >///< ❤️", "love+shy+sleepy": "nighty night... ❤️", "judge+joke+surprise": "wait... fr??", "cry+disgust+sad": "PURE SUFFERING 🤢😭", "angry+cry+happy+love": "TSUNDERE OVERDRIVE ❤️😭", "angry+anxiety+cry+sad": "MENTAL BREAKDOWN 😭!!", "angry+happy+party+shout": "TOTAL CHAOS PARTY!!", "cool+happy+love+party": "PEAK VIBES 😎❤️", "anxiety+cry+sad+sleepy": "need a hug... 😭", "disgust+judge+sad+surprise": "BRO WHAT IS THAT 🤢", "happy+love+party+shy": "TOO MUCH LOVE ❤️>///<", "cold+hot": "ICY HOT?! 🥶🔥", "angry+hot": "BOILING MAD!! 🔥", "angry+cold": "ICE COLD RAGE 🥶", "cold+cry": "FROZEN TEARS 🥶😭", "cold+sad": "freezing... T_T", "cold+sleepy": "hibernating... 🥶💤", "hot+love": "BLUSHING HARD ❤️🔥", "hot+shy": "STEAMING!! >///<", "cool+hot": "TOO COOL & HOT 😎🔥", "cold+cool": "ICE COLD 😎🥶", "hot+party": "LIT PARTY!! 🔥🥳", "cold+hot+surprise": "FREEZE & BURN?!"};
+    const MOOD_DEFAULTS = {"angry": "!!!", "shout": "HEY!!", "love": "❤️", "happy": "YAY!", "party": "PARTY!!", "surprise": "WHOA!?", "cool": "😎", "shy": ">///<", "joke": "HAHA!", "sad": "T_T", "cry": "😭", "disgust": "🤢🤮", "anxiety": "uh oh...", "judge": "...", "sleepy": "hoam... Zzz", "cold": "BRRR... 🥶", "hot": "SO HOT!! 🔥"};
+    const MOOD_MIX_PARTS = {"angry": {"adj": "mad", "react": "GRR", "emoji": "💢"}, "anxiety": {"adj": "nervous", "react": "uhh", "emoji": "😰"}, "cold": {"adj": "freezing", "react": "brrr", "emoji": "🥶"}, "cool": {"adj": "chill", "react": "heh", "emoji": "😎"}, "cry": {"adj": "sobbing", "react": "waa", "emoji": "😭"}, "disgust": {"adj": "grossed", "react": "ew", "emoji": "🤢"}, "happy": {"adj": "hyped", "react": "yay", "emoji": "✨"}, "hot": {"adj": "burning", "react": "phew", "emoji": "🔥"}, "joke": {"adj": "laughing", "react": "haha", "emoji": "😂"}, "judge": {"adj": "judging", "react": "hmm", "emoji": "🤨"}, "love": {"adj": "loving", "react": "aww", "emoji": "❤️"}, "party": {"adj": "partying", "react": "woo", "emoji": "🥳"}, "sad": {"adj": "down", "react": "sigh", "emoji": "T_T"}, "shout": {"adj": "yelling", "react": "HEY", "emoji": "📢"}, "shy": {"adj": "shy", "react": "umm", "emoji": ">///<"}, "sleepy": {"adj": "sleepy", "react": "Zzz", "emoji": "💤"}, "surprise": {"adj": "shocked", "react": "WHAT", "emoji": "⁉️"}};
+
+    // Render single moods (17) + curated combos list (71) = 88 entries
+    const comboGrid = document.getElementById("comboGrid");
+    const comboCount = document.getElementById("comboCount");
+    const comboFilters = document.getElementById("comboFilters");
+    let currentComboFilter = "all";
+    function getAllMoodComboEntries() {
+      const singles = Object.entries(MOOD_DEFAULTS).map(([k, txt]) => [k, txt, 1]);
+      const combos = Object.entries(SIM_COMBOS).map(([k, txt]) => [k, txt, k.split("+").length]);
+      return singles.concat(combos);
+    }
+    function renderCombos(filterN) {
+      currentComboFilter = filterN;
+      if (!comboGrid) return;
+      comboGrid.innerHTML = "";
+      const entries = getAllMoodComboEntries().filter(([, , n]) => {
+        if (filterN === "all") return true;
+        return n === Number(filterN);
+      });
+      if (comboCount) comboCount.textContent = String(entries.length);
+      for (const [key, txt] of entries) {
+        const tagStr = key.split("+").map((m) => `[${m}]`).join("");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "combo-item";
+        btn.innerHTML = `<span class="combo-item-tags">${tagStr}</span><span class="combo-item-txt">→ ${txt}</span>`;
+        btn.addEventListener("click", () => {
+          sendSimulated(tagStr);
+          copyText(tagStr);
+          document.querySelector(".sim-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        comboGrid.appendChild(btn);
+      }
+    }
+    function updateComboFilterLabels(lang) {
+      if (!comboFilters) return;
+      const counts = { all: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
+      for (const [, , n] of getAllMoodComboEntries()) {
+        counts.all++;
+        if (counts[n] !== undefined) counts[n]++;
+      }
+      comboFilters.querySelectorAll(".combo-fbtn").forEach((b) => {
+        const n = b.dataset.n;
+        if (n === "all") b.textContent = `${lang === "id" ? "Semua" : "All"} (${counts.all})`;
+        else if (n === "1") b.textContent = `1 Mood (${counts[1] || 0})`;
+        else b.textContent = `${n} Moods (${counts[n] || 0})`;
+      });
+    }
+    if (comboFilters) {
+      updateComboFilterLabels(localStorage.getItem("chatplus_lang") || "en");
+      comboFilters.querySelectorAll(".combo-fbtn").forEach((b) => {
+        b.addEventListener("click", () => {
+          comboFilters.querySelectorAll(".combo-fbtn").forEach((x) => x.classList.toggle("active", x === b));
+          renderCombos(b.dataset.n);
+        });
+      });
+    }
+    renderCombos("all");
+
+    function averageTintHex(moods) {
+      if (!moods.length) return "#ffffff";
+      let r = 0, g = 0, b = 0;
+      for (const m of moods) {
+        const c = MOOD_TINT_MAP[m] ?? 0xFFFFFF;
+        r += (c >> 16) & 255;
+        g += (c >> 8) & 255;
+        b += c & 255;
+      }
+      r = Math.round(r / moods.length);
+      g = Math.round(g / moods.length);
+      b = Math.round(b / moods.length);
+      return `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+    }
+
+    function sendSimulated(raw) {
+      const msg = String(raw || "").trim();
+      if (!msg) return;
+      const lower = msg.toLowerCase();
+
+      // Detect ALL mood tags (supports multi-mood fusion in ANY order!)
+      const foundSet = new Set();
+      const tagMatches = lower.match(/\[([a-z]+)\]/g) || [];
+      for (const tm of tagMatches) {
+        const name = tm.slice(1, -1);
+        const canon = MOOD_ALIAS[name] || name;
+        if (MOOD_TINT_MAP[canon]) foundSet.add(canon);
+      }
+      const moods = Array.from(foundSet).sort();
+      const isRainbow = lower.includes("[rainbow]") || moods.length >= 5;
+      const isShimmer = lower.includes("[shimmer]");
+      const isGreenBlue = lower.includes("[ggreenblue]");
+      const isRedYellow = lower.includes("[gredyellow]");
+      const isCloud = lower.includes("[cloud]") || lower.includes("[think]");
+      const isShout = moods.includes("shout");
+
+      const comboKey = moods.join("+");
+      let fallbackText = "...";
+      if (moods.length >= 5) fallbackText = "FEELS OVERLOAD?!";
+      else if (SIM_COMBOS[comboKey]) fallbackText = SIM_COMBOS[comboKey];
+      else if (moods.length === 1) fallbackText = MOOD_DEFAULTS[moods[0]] || "...";
+      else if (moods.length === 2) {
+        const p = moods.map((m) => MOOD_MIX_PARTS[m]);
+        fallbackText = `${p[0].adj} & ${p[1].adj} ${p[0].emoji}${p[1].emoji}`;
+      } else if (moods.length === 3) {
+        const p = moods.map((m) => MOOD_MIX_PARTS[m]);
+        fallbackText = `${p[0].react}.. ${p[1].adj} & ${p[2].adj} ${p[2].emoji}`;
+      } else if (moods.length === 4) {
+        const p = moods.map((m) => MOOD_MIX_PARTS[m]);
+        fallbackText = `${p[0].adj}+${p[1].adj} ${p[2].react}! ${p[3].emoji}${p[0].emoji}`;
+      } else if (isRainbow) fallbackText = "~*~";
+      else if (isShimmer) fallbackText = "Shimmer!";
+      else if (isGreenBlue) fallbackText = "Gradient!";
+      else if (isRedYellow) fallbackText = "Sunset!";
+      else if (isCloud) fallbackText = "hmm...";
+
+      const clean = msg
+        .replace(/\[(happy|love|angry|sad|judge|judging|joke|disgust|surprise|cry|anxiety|shout|yell|shy|blush|cool|flex|sleepy|tired|party|celebrate|cold|hot|cloud|think|rainbow|shimmer|ggreenblue|gredyellow|glitch)\]/gi, "")
+        .replace(/\s+/g, " ").trim() || fallbackText;
+
+      const fxKey = `${isRainbow?1:0}${isShimmer?1:0}${isGreenBlue?1:0}${isRedYellow?1:0}${comboKey}`;
+      const norm = `${fxKey}|${clean.toLowerCase()}`;
+      if (norm === lastSimNorm && simBubbles.length > 0) {
+        lastSimEcho++;
+        const top = simBubbles[simBubbles.length - 1];
+        top.echo = lastSimEcho;
+      } else {
+        lastSimNorm = norm;
+        lastSimEcho = 1;
+        const shapeKey = isShout ? "spiky" : isCloud ? "cloud" : simShape.value;
+        const bgHex = moods.length ? averageTintHex(moods) : (isRainbow ? "#f2d8ff" : "#ffffff");
+        const [br, bg, bb] = hexToRgb(bgHex);
+        const lum = 0.299 * br + 0.587 * bg + 0.114 * bb;
+        const fgHex = lum < 0.50 ? "#ffffff" : "#181a1f";
+        const anim = moods.includes("angry") || moods.includes("shout") ? "anim-shake"
+          : moods.includes("happy") || moods.includes("love") ? "anim-bounce"
+          : moods.includes("joke") ? "anim-wobble"
+          : (moods.includes("sad") || moods.includes("sleepy") || isCloud) ? "anim-float" : "";
+        simBubbles.push({
+          text: clean,
+          tint: bgHex,
+          fg: fgHex,
+          anim,
+          moodList: moods,
+          shapeKey,
+          isRainbow,
+          isShimmer,
+          isGreenBlue,
+          isRedYellow,
+          echo: 1
+        });
+        if (simBubbles.length > 3) simBubbles.shift();
+      }
+
+      // Render stacked bubbles with TRUE Minecraft multiply tint + bc_font.png + live animated effects!
+      simStage.innerHTML = "";
+      simBubbles.forEach((b, idx) => {
+        const host = document.createElement("div");
+        host.className = "mc-bubble-host";
+        const el = document.createElement("div");
+        const isBottom = idx === simBubbles.length - 1;
+        const shapeExtra = b.shapeKey === "cloud" ? "shape-cloud" : (b.shapeKey === "spiky" ? "shape-spiky" : "");
+        el.className = `mc-bubble ${shapeExtra} ${b.anim} ${isBottom ? "" : "no-arrow"}`;
+        applyBubbleSkin(el, b.shapeKey, b.tint);
+        const fxType = b.isRainbow ? "rainbow" : (b.isGreenBlue ? "ggreenblue" : (b.isRedYellow ? "gredyellow" : (b.isShimmer ? "shimmer" : null)));
+        if (fxType) {
+          appendMaskedFxChars(el, b.text, fxType, b.fg);
+        } else {
+          el.appendChild(parseSimRich(b.text, b.fg, true, false));
+        }
+        if (b.echo >= 2) {
+          const bg = document.createElement("span");
+          bg.className = "echo-badge";
+          bg.textContent = `${b.echo}x`;
+          bg.style.background = b.echo >= 5 ? "#8c0a0f" : b.echo === 4 ? "#a33305" : b.echo === 3 ? "#946603" : "#0d6b24";
+          el.appendChild(bg);
+        }
+        host.appendChild(el);
+        simStage.appendChild(host);
+        if (isBottom) {
+          if (b.moodList?.length) b.moodList.slice(0, 3).forEach((ml) => spawnParticles(host, `[${ml}]`));
+          else if (b.isRainbow) spawnParticles(host, "[happy]");
+        }
+      });
+
+      // Append to mini chat log
+      const line = document.createElement("div");
+      line.className = "sim-log-line";
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const pre = document.createElement("span");
+      pre.innerHTML = `<span style="color:#777">${hh}:${mm}</span> <span style="color:#fff">&lt;You&gt;</span> `;
+      line.appendChild(pre);
+      line.appendChild(parseSimRich(msg, "#f2f4f8"));
+      if (lastSimEcho >= 2) {
+        const ec = document.createElement("span");
+        ec.style.color = lastSimEcho >= 5 ? "#ff5555" : lastSimEcho === 4 ? "#ff8844" : lastSimEcho === 3 ? "#ffaa00" : "#55ff55";
+        ec.textContent = ` » ×${lastSimEcho}`;
+        line.appendChild(ec);
+      }
+      simLog.appendChild(line);
+      simLog.scrollTop = simLog.scrollHeight;
+    }
+
+    simForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendSimulated(simInput.value);
+      simInput.value = "";
+    });
+    simClear.addEventListener("click", () => {
+      simBubbles = [];
+      lastSimNorm = "";
+      lastSimEcho = 1;
+      simStage.innerHTML = "";
+      simLog.innerHTML = "";
+    });
+
+    // Interactive Color Wheel / Hex Picker
+    const colorPicker = document.getElementById("colorPicker");
+    const hexField = document.getElementById("hexField");
+    const colorBubble = document.getElementById("colorBubble");
+    const contrastHint = document.getElementById("contrastHint");
+    function getAutoContrastHex(h) {
+      const r = parseInt(h.slice(1, 3), 16);
+      const g = parseInt(h.slice(3, 5), 16);
+      const b = parseInt(h.slice(5, 7), 16);
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      const toHex = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
+      if (lum < 0.48) {
+        const mix = 0.72;
+        return {
+          hex: `#${toHex(r + (255 - r) * mix)}${toHex(g + (255 - g) * mix)}${toHex(b + (255 - b) * mix)}`,
+          lum,
+          isLightText: true
+        };
+      }
+      const scale = lum > 0.85 ? 0.22 : 0.34;
+      return {
+        hex: `#${toHex(r * scale)}${toHex(g * scale)}${toHex(b * scale)}`,
+        lum,
+        isLightText: false
+      };
+    }
+    const textColorPicker = document.getElementById("textColorPicker");
+    const textHexField = document.getElementById("textHexField");
+    const customTextRow = document.getElementById("customTextRow");
+    const btnTextAuto = document.getElementById("btnTextAuto");
+    const btnTextCustom = document.getElementById("btnTextCustom");
+    let textColorMode = "auto";
+    let currentBubbleHex = "#3b82f6";
+    let currentTextHex = "#ffffff";
+    function refreshColorPreview() {
+      const ac = getAutoContrastHex(currentBubbleHex);
+      const fg = textColorMode === "custom" ? currentTextHex : ac.hex;
+      colorBubble.className = "mc-bubble";
+      colorBubble.innerHTML = "";
+      appendBcFontChars(colorBubble, "Hello world!", fg);
+      applyBubbleSkin(colorBubble, "rounded", currentBubbleHex);
+      if (textColorMode === "custom") {
+        contrastHint.textContent = `Custom text: ${currentTextHex} · Bubble: ${currentBubbleHex} (lum ${ac.lum.toFixed(2)})`;
+      } else {
+        contrastHint.textContent = `Auto font contrast: ${ac.isLightText ? "light tint" : "dark shade"} ${ac.hex} (luminance ${ac.lum.toFixed(2)})`;
+      }
+    }
+    function applyHex(hex) {
+      if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+      currentBubbleHex = hex.toLowerCase();
+      colorPicker.value = currentBubbleHex;
+      hexField.value = currentBubbleHex;
+      refreshColorPreview();
+    }
+    function applyTextHex(hex) {
+      if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+      currentTextHex = hex.toLowerCase();
+      if (textColorPicker) textColorPicker.value = currentTextHex;
+      if (textHexField) textHexField.value = currentTextHex;
+      refreshColorPreview();
+    }
+    function setTextMode(mode) {
+      textColorMode = mode === "custom" ? "custom" : "auto";
+      if (btnTextAuto) btnTextAuto.classList.toggle("active", textColorMode === "auto");
+      if (btnTextCustom) btnTextCustom.classList.toggle("active", textColorMode === "custom");
+      if (customTextRow) customTextRow.style.display = textColorMode === "custom" ? "flex" : "none";
+      if (textColorMode === "custom" && !currentTextHex) applyTextHex(getAutoContrastHex(currentBubbleHex).hex);
+      refreshColorPreview();
+    }
+    if (btnTextAuto) btnTextAuto.addEventListener("click", () => setTextMode("auto"));
+    if (btnTextCustom) btnTextCustom.addEventListener("click", () => setTextMode("custom"));
+    if (textColorPicker) textColorPicker.addEventListener("input", (e) => applyTextHex(e.target.value));
+    if (textHexField) textHexField.addEventListener("input", (e) => {
+      const v = e.target.value.startsWith("#") ? e.target.value : `#${e.target.value}`;
+      if (/^#[0-9a-f]{6}$/i.test(v)) applyTextHex(v);
+    });
+    const copyTextHexBtn = document.getElementById("copyTextHex");
+    if (copyTextHexBtn) copyTextHexBtn.addEventListener("click", () => copyText(currentTextHex));
+    colorPicker.addEventListener("input", (e) => applyHex(e.target.value));
+    hexField.addEventListener("input", (e) => {
+      const v = e.target.value.startsWith("#") ? e.target.value : `#${e.target.value}`;
+      if (/^#[0-9a-f]{6}$/i.test(v)) applyHex(v);
+    });
+    document.getElementById("copyHexChat").addEventListener("click", () => copyText(`&${colorPicker.value}`));
+    document.getElementById("copyHexRaw").addEventListener("click", () => copyText(colorPicker.value));
+    applyHex("#3b82f6");
+
+    // Exact Bedrock Edition Classic Swatches (&0 - &f)
+    const MC_COLORS = [
+      ["&0", "#000000", "Black"], ["&1", "#0000AA", "Dark Blue"], ["&2", "#00AA00", "Dark Green"], ["&3", "#00AAAA", "Dark Aqua"],
+      ["&4", "#AA0000", "Dark Red"], ["&5", "#AA00AA", "Dark Purple"], ["&6", "#FFAA00", "Gold"], ["&7", "#C5C5C5", "Gray"],
+      ["&8", "#545454", "Dark Gray"], ["&9", "#447FFF", "Blue"], ["&a", "#54FF54", "Green"], ["&b", "#54FFFF", "Aqua"],
+      ["&c", "#FF5454", "Red"], ["&d", "#FF54FF", "Light Purple"], ["&e", "#FFFF54", "Yellow"], ["&f", "#FFFFFF", "White"]
+    ];
+    // Exact Bedrock Edition Material & Special Colours (&g - &w)
+    const MC_MATERIAL_COLORS = [
+      ["&g", "#EFCE16", "Minecoin Gold*"], ["&h", "#D9CCB8", "Quartz"], ["&i", "#A9B4B7", "Iron"], ["&j", "#8F727D", "Netherite"],
+      ["&m", "#EE222C", "Redstone"], ["&n", "#C87363", "Copper"], ["&p", "#FFBF1E", "Gold (Mat)"], ["&q", "#13A045", "Emerald"],
+      ["&s", "#5FECFF", "Diamond"], ["&t", "#577BFF", "Lapis"], ["&u", "#B66CDD", "Amethyst"], ["&v", "#FF6A00", "Resin"],
+      ["&w", "#8BB3FF", "Party Blue"]
+    ];
+    function renderSwatchList(targetId, list) {
+      const grid = document.getElementById(targetId);
+      if (!grid) return;
+      grid.innerHTML = "";
+      for (const [code, hex, name] of list) {
+        const div = document.createElement("div");
+        div.className = "swatch glass";
+        div.title = `${code} / §${code.slice(1)} · ${hex}`;
+        div.innerHTML = `<span class="dot" style="background:${hex}"></span><code>${code}</code><span style="color:var(--muted);font-size:0.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${name}</span>`;
+        div.addEventListener("click", () => {
+          if (textColorMode === "custom") applyTextHex(hex);
+          else applyHex(hex);
+          copyText(code);
+        });
+        grid.appendChild(div);
+      }
+    }
+    renderSwatchList("swatchGrid", MC_COLORS);
+    renderSwatchList("materialSwatchGrid", MC_MATERIAL_COLORS);
+
+    fetch("emojis.json")
+      .then((r) => r.json())
+      .then((data) => {
+        categories = data.categories;
+        allItems = data.items;
+        for (const it of allItems) {
+          if (it[4] && !shortcodeToPua.has(it[1].toLowerCase())) {
+            shortcodeToPua.set(it[1].toLowerCase(), it[4]);
+          }
+        }
+        buildTabs();
+        renderKeyboard();
+        if (allItems.length > 0) setPreview(allItems[0]);
+        sendSimulated("[love] hai :heart:");
+      })
+      .catch(() => {
+        emojiCount.textContent = "Offline";
+        kbdScroll.innerHTML = `<div class="empty-msg">Could not load <code>emojis.json</code>. Open via GitHub Pages or a local web server.</div>`;
+      });
+    // Full-page EN / ID Language Switcher (persisted in localStorage)
+    const langBtn = document.getElementById("langBtn");
+    const enCache = new WeakMap();
+    function swapEl(el, idHtml, lang) {
+      if (!el) return;
+      if (!enCache.has(el)) enCache.set(el, el.innerHTML);
+      el.innerHTML = lang === "id" ? idHtml : enCache.get(el);
+    }
+    const I18N_UI = {
+      en: {
+        nav: { overview: "Overview", emojis: "Emojis", commands: "Commands", moods: "Moods", colours: "Colours", features: "Features" },
+        heads: {
+          emojis: ["Emoji Keyboard", "Browse all 3,966 emojis in standard Unicode order using the exact MonaFont sprites from ChatPlus."],
+          commands: ["Commands", "Tap any command pill to copy it to your clipboard."],
+          moods: ["Moods & Combos", "Click a mood or combo below to preview its live bubble animation, colour, and default phrase."],
+          colours: ["Colours & Formatting", "Pick any hex colour for your custom bubble or chat text, or click a classic & swatch to copy."],
+          features: ["Features & QoL", "Everything packed into ChatPlus for mobile and Windows players."]
+        },
+        comboHead: "Moods & Curated Combos",
+        comboHint: "click to preview",
+        simTitle: "Live Chat Simulator (real Minecraft bubble textures)",
+        simSend: "Send",
+        simClear: "Clear",
+        hideChat: "Hide Chat",
+        showChat: "Show Chat",
+        searchPh: "Search name or paste emoji (e.g. 😂, heart, smile)...",
+        simPh: "Try: [love] hai :heart:  |  [rainbow] yay!  |  [ggreenblue] hi  |  [shimmer] shiny!",
+        copyHexChat: "Copy &#hex",
+        copyHexRaw: "Copy #hex"
+      },
+      id: {
+        nav: { overview: "Ringkasan", emojis: "Emoji", commands: "Perintah", moods: "Mood", colours: "Warna", features: "Fitur" },
+        heads: {
+          emojis: ["Keyboard Emoji", "Jelajahi semua 3.966 emoji dalam urutan standar Unicode memakai sprite MonaFont asli dari ChatPlus."],
+          commands: ["Perintah", "Klik kode perintah mana saja untuk langsung menyalin ke clipboard."],
+          moods: ["Mood & Kombinasi", "Klik mood atau kombinasi di bawah untuk melihat animasi bubble, warna, dan teks defaultnya."],
+          colours: ["Warna & Format", "Pilih kode hex bebas untuk bubble atau teks chat kustom, atau klik swatch & klasik untuk salin."],
+          features: ["Fitur & QoL", "Semua fitur yang ada di ChatPlus untuk pemain mobile maupun Windows."]
+        },
+        comboHead: "Mood & Kombinasi Pilihan",
+        comboHint: "klik untuk preview",
+        simTitle: "Simulator Chat Langsung (tekstur bubble Minecraft asli)",
+        simSend: "Kirim",
+        simClear: "Hapus",
+        hideChat: "Tutup Chat",
+        showChat: "Buka Chat",
+        searchPh: "Cari nama atau tempel emoji (mis. 😂, heart, smile)...",
+        simPh: "Coba: [love] hai :heart:  |  [rainbow] yay!  |  [ggreenblue] hi  |  [shimmer] shiny!",
+        copyHexChat: "Salin &#hex",
+        copyHexRaw: "Salin #hex"
+      }
+    };
+    const ID_BLOCKS = [
+      // Overview Hero
+      [".hero-text .eyebrow", "Minecraft Bedrock · Versi 1.0.0"],
+      [".hero-text h1", "Panduan ChatPlus"],
+      [".hero-text > p", "Bubble chat 3D, mood &amp; kombinasi ekspresif, 3.966 emoji piksel MonaFont dengan <code>:shortcodes:</code>, Echo Counter, Watch-Words, timestamp Hari &amp; Jam MC, serta fitur chat Mobile."],
+      // Overview Bento Cards (5)
+      [".quick-card[data-go='emojis'] .qc-title", "Keyboard Emoji"],
+      [".quick-card[data-go='emojis'] .qc-desc", "Semua 3.966 sprite piksel MonaFont asli dalam urutan standar dengan filter warna kulit &amp; cari lewat tempel emoji."],
+      [".quick-card[data-go='commands'] .qc-title", "Perintah"],
+      [".quick-card[data-go='commands'] .qc-desc", "Pengaturan, panduan interaktif, Buku Emoji, koordinat cepat, dan bisikan pribadi."],
+      [".quick-card[data-go='moods'] .qc-title", "Mood &amp; Kombinasi"],
+      [".quick-card[data-go='moods'] .qc-desc", "Simulator bubble langsung, 17 mood, partikel, suara, dan 1.925+ kombinasi bebas urutan."],
+      [".quick-card[data-go='colours'] .qc-title", "Warna &amp; Picker Hex"],
+      [".quick-card[data-go='colours'] .qc-desc", "Pemilih warna interaktif dengan preview bubble langsung, auto-contrast, serta semua kode klasik &amp; material."],
+      [".quick-card[data-go='features'] .qc-title", "Fitur &amp; Tips Mobile"],
+      [".quick-card[data-go='features'] .qc-desc", "Auto-Sleep, AFK, Auto-Disgust, Echo Counter, Watch-Words, Hush Filter, dan tips font Mobile."],
+      // Colours extra headings
+      ["#lblBubbleColor", "Warna bubble"],
+      ["#lblTextColor", "Warna teks"],
+      ["#btnTextAuto", "Auto Kontras"],
+      ["#btnTextCustom", "Kustom"],
+      ["#copyTextHex", "Salin #hex"],
+      ["#matColorsHeading", "Warna Material &amp; Spesial Bedrock (&amp;g–&amp;w)"],
+      ["#fmtHeading", "Kode format &amp; efek"],
+      // Footer
+      ["footer", "ChatPlus v1.0.0 untuk Minecraft Bedrock Edition · Shortcode aktif di Chat, Sign, Anvil &amp; Book and Quill<br/>Font emoji bitmap oleh MonaFont · Pemetaan shortcode dari JoyPixels &amp; Emojibase"]
+    ];
+    const ID_CMD_DESC = [
+      "Buka pengaturan ChatPlus (bubble, warna, notifikasi &amp; filter).",
+      "Buka panduan interaktif langsung di dalam game (EN / ID).",
+      "Beri Buku Emoji lengkap berisi daftar <code>:shortcodes:</code>.",
+      "Bagikan koordinat XYZ dan dimensi dengan bubble auto-contrast.",
+      "Kirim bisikan pribadi (pintasan: <code>@Player !teks</code>)."
+    ];
+    const ID_FEATURES = [
+      ["Status Auto-Sleep &amp; AFK", "Berbaring di kasur memunculkan bubble dengan animasi huruf <strong>Zzz</strong>. Diam terlalu lama otomatis menampilkan bubble <strong>AFK...</strong> beranimasi."],
+      ["Auto-Disgust &amp; Efek Lingkungan", "Memakan rotten flesh, pufferfish, spider eye, atau terkena <em>Hunger / Nausea</em> otomatis memicu <code>[disgust]</code>. Cuaca &amp; efek juga ikut bereaksi: hujan untuk <code>[sad]</code> / <code>[cry]</code>, petir untuk <code>[angry]</code>, dan membeku untuk <code>[cold]</code>."],
+      ["Bubble Interaktif &amp; Reaksi Cepat", "Pukul bubble untuk memicu animasi getar dengan partikel piksel. Klik kanan (atau interact) bubble pemain lain untuk mengirim reaksi emoji MonaFont instan."],
+      ["Echo Counter", "Mengirim pesan sama berulang kali digabung ke satu bubble dengan lencana sudut yang berubah dari hijau → kuning → oranye → merah disertai animasi pop-up."],
+      ["Watch-Words &amp; Smart Ping", "Tambahkan kata kunci dipisah koma di <code>/bc:config</code> tab <strong>Alerts &amp; Filter</strong> untuk menyorot pesan, membunyikan ping (Chime, Bubble Pop, Amethyst, Bell, Pling), dan memunculkan notif action bar."],
+      ["Timestamp, Whisper &amp; Hush Filter", "Pilih jam asli 24j/12j dengan offset UTC atau <strong>Hari &amp; Jam MC</strong> (<code>D12 08:15</code>). Bisik pribadi lewat <code>@Player !teks</code>, bagikan koordinat via <code>/bc:pos</code>, dan sembunyikan pemain atau kata tertentu."],
+      ["Shortcode Emoji Lintas Fitur", "Semua <strong>3.966</strong> emoji MonaFont (<strong>6.519</strong> shortcode JoyPixels + Emojibase) aktif di <strong>Chat</strong>, <strong>Sign</strong>, <strong>Anvil / Nama Item</strong>, dan <strong>Book &amp; Quill</strong> — lengkap dengan tombol Emoji di Sign serta toggle <code>Auto Emoji Shortcodes</code> dan <code>Prioritas Shortcode Bedrock</code> di <code>/bc:config</code>."],
+      ["QoL Mobile &amp; Tips Emoji", "Bar chat menambahkan ikon piksel tipis untuk Undo/Redo dan geser autocomplete ←/→, chat tetap terbuka saat terkena damage, dan mendukung 512 karakter. Jika chat Mobile tampil <code>?</code>, buka Chat → <code>⚙</code> → ubah <strong>Font</strong> ke <strong>Default / Minecraft</strong>."]
+    ];
+    let currentLang = localStorage.getItem("chatplus_lang") || "en";
+    function applyLanguage(lang) {
+      currentLang = lang === "id" ? "id" : "en";
+      localStorage.setItem("chatplus_lang", currentLang);
+      document.documentElement.lang = currentLang;
+      if (langBtn) langBtn.textContent = currentLang.toUpperCase();
+      const t = I18N_UI[currentLang];
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        const key = btn.dataset.view;
+        if (t.nav[key]) btn.textContent = t.nav[key];
+      });
+      for (const [id, pair] of Object.entries(t.heads)) {
+        const sec = document.getElementById(`view-${id}`);
+        if (!sec) continue;
+        const h2 = sec.querySelector(".view-head h2");
+        const sub = sec.querySelector(".view-head .view-sub");
+        if (h2) h2.textContent = pair[0];
+        if (sub) sub.textContent = pair[1];
+      }
+      for (const [sel, idHtml] of ID_BLOCKS) {
+        swapEl(document.querySelector(sel), idHtml, currentLang);
+      }
+      // Translate Commands table descriptions
+      document.querySelectorAll("#view-commands tbody tr").forEach((tr, i) => {
+        if (ID_CMD_DESC[i]) swapEl(tr.children[1], ID_CMD_DESC[i], currentLang);
+      });
+      // Translate Features cards
+      document.querySelectorAll("#view-features .card").forEach((card, i) => {
+        if (!ID_FEATURES[i]) return;
+        swapEl(card.querySelector("h3"), ID_FEATURES[i][0], currentLang);
+        swapEl(card.querySelector("p"), ID_FEATURES[i][1], currentLang);
+      });
+      const ch = document.getElementById("comboHeadingLabel");
+      const chi = document.getElementById("comboHintLabel");
+      if (ch) ch.textContent = t.comboHead;
+      if (chi) chi.textContent = t.comboHint;
+      const st = document.querySelector(".sim-title");
+      if (st) st.textContent = t.simTitle;
+      const sendBtn = document.querySelector("#simForm button[type='submit']");
+      if (sendBtn) sendBtn.textContent = t.simSend;
+      if (simClear) simClear.textContent = t.simClear;
+      if (simToggleLog && simLog) {
+        simToggleLog.textContent = simLog.classList.contains("hidden") ? t.showChat : t.hideChat;
+      }
+      if (simInput) simInput.placeholder = t.simPh;
+      const si = document.getElementById("searchInput");
+      if (si) si.placeholder = t.searchPh;
+      const chc = document.getElementById("copyHexChat");
+      const chr = document.getElementById("copyHexRaw");
+      if (chc) chc.textContent = t.copyHexChat;
+      if (chr) chr.textContent = t.copyHexRaw;
+      updateComboFilterLabels(currentLang);
+    }
+    if (langBtn) {
+      langBtn.addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "id" : "en");
+      });
+    }
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
